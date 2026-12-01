@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<meta name="description" content="一封写给她的生日信">
+<title>生日快乐 · 致我最爱的人</title>
+<style>
+:root{
+  --night:#0b1026;
+  --ink:#fff6fb;
+  --muted:#cbbdd9;
+  --pink:#ff7eb3;
+  --gold:#ffd76e;
+  --mint:#7ef0d0;
+  --line:rgba(255,255,255,.18);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:radial-gradient(1100px 760px at 50% -12%,#332552 0%,#171d42 48%,#080b1e 100%);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bgCanvas{z-index:0}
+#fxCanvas{z-index:60}
+#app{position:relative;z-index:10;height:100vh;height:100dvh}
+.scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  justify-content:safe center;
+  gap:clamp(14px,3vh,28px);
+  padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));
+  overflow-y:auto;
+  opacity:0;visibility:hidden;transform:translateY(18px) scale(.985);
+  transition:opacity .7s ease,transform .7s ease,visibility .7s;
+}
+.scene.active{opacity:1;visibility:visible;transform:none}
+.eyebrow{font-size:12px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1,h2,p{margin:0}
+.hero-title{font-size:clamp(28px,6vw,46px);font-weight:500;letter-spacing:.06em;text-align:center}
+.scene-head{text-align:center}
+.scene-head h2{font-size:clamp(24px,5vw,36px);font-weight:500;letter-spacing:.08em}
+.scene-head p{margin-top:8px;font-size:14px;color:var(--muted)}
+.hint{font-size:13px;color:var(--muted);text-align:center;line-height:1.8;max-width:34em}
+.btn{
+  appearance:none;font:inherit;font-size:14px;
+  padding:12px 24px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);
+  cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn[hidden]{display:none}
+.btn.primary{
+  background:linear-gradient(120deg,#ff8fbe,#ffb07e);border-color:transparent;color:#2a1024;
+  font-weight:600;box-shadow:0 10px 30px rgba(255,126,179,.28);
+}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* 幕一：信封 */
+.envelope{position:relative;width:min(80vw,330px);aspect-ratio:1.46;cursor:pointer;perspective:1000px;background:none;border:0;padding:0}
+.env-back{position:absolute;inset:0;border-radius:14px;background:#ffe7f1;box-shadow:0 22px 60px rgba(255,126,179,.22)}
+.env-letter{
+  position:absolute;left:7%;right:7%;top:5%;height:90%;z-index:2;
+  background:linear-gradient(#fffdf7,#fff3e6);border-radius:8px;color:#5a3346;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transition:transform .85s cubic-bezier(.2,.85,.2,1);
+}
+.env-letter strong{font-size:20px;font-weight:500;letter-spacing:.12em}
+.env-letter small{font-size:11px;letter-spacing:.22em;color:#b08096}
+.env-front{position:absolute;inset:0;z-index:3;border-radius:14px;clip-path:polygon(0 100%,50% 44%,100% 100%);background:linear-gradient(150deg,#ffcade,#ff98bb)}
+.env-flap{position:absolute;inset:0;z-index:4;border-radius:14px;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top center;background:linear-gradient(150deg,#ffdcea,#ffb0cc);transition:transform .7s ease,opacity .7s ease}
+.seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#ffd76e,#e8a24b);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.05em;color:#6b3b18;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.envelope.open .env-flap{transform:rotateX(180deg);opacity:.35}
+.envelope.open .env-letter{transform:translateY(-62%) scale(1.04)}
+.envelope.open .seal{opacity:0;transition:opacity .3s}
+
+/* 幕二：钢琴 */
+.piano-wrap{position:relative;width:min(94vw,780px)}
+.note-glow{position:absolute;left:0;right:0;top:-90px;height:100px;pointer-events:none;overflow:visible}
+.note-spark{position:absolute;bottom:0;font-size:22px;color:var(--gold);animation:rise 1.5s ease-out forwards;text-shadow:0 0 18px rgba(255,215,110,.75)}
+@keyframes rise{0%{opacity:0;transform:translateY(12px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-78px) scale(1.15)}}
+.keys{
+  position:relative;display:flex;width:100%;height:clamp(140px,24vh,190px);
+  padding:8px;border-radius:16px;
+  background:rgba(255,255,255,.09);border:1px solid var(--line);
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.white{
+  flex:1;position:relative;min-width:0;
+  background:linear-gradient(180deg,#fffdfd,#f1e5ee);
+  border-radius:0 0 9px 9px;border-right:1px solid rgba(90,50,70,.18);
+  box-shadow:inset 0 -8px 12px rgba(120,70,100,.08);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;
+  cursor:pointer;transition:background .12s ease,transform .12s ease;
+}
+.white:last-child{border-right:0}
+.white span{font-size:11px;color:#a98fa2;pointer-events:none}
+.white.active{background:linear-gradient(180deg,#ffe1ec,#ff9ec4);transform:translateY(2px)}
+.black{
+  position:absolute;top:8px;height:58%;z-index:2;
+  background:linear-gradient(180deg,#46344f,#160f26);
+  border-radius:0 0 7px 7px;box-shadow:0 6px 12px rgba(0,0,0,.5);
+  cursor:pointer;transition:background .12s ease,transform .12s ease;
+}
+.black.active{background:linear-gradient(180deg,#ff9ec4,#b83e73);transform:translateY(2px)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* 幕三：蛋糕 */
+.cake-stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
+.cake{position:relative;width:300px;height:250px;transform:rotateX(6deg);transform-style:preserve-3d}
+.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:322px;height:32px;border-radius:50%;background:linear-gradient(#fff8fd,#cfc3df);box-shadow:0 18px 36px rgba(0,0,0,.4)}
+.tier{position:absolute;left:50%;transform:translateX(-50%)}
+.tier .top{position:absolute;left:0;top:-16px;width:100%;height:32px;border-radius:50%;background:var(--cream);box-shadow:inset 0 5px 10px rgba(255,255,255,.55)}
+.tier .body{width:100%;height:var(--h);border-radius:0 0 50% 50%/0 0 15% 15%;background:var(--cake);box-shadow:inset 0 -14px 18px rgba(80,20,50,.18)}
+.tier1{bottom:30px;width:270px;--h:78px;--cake:linear-gradient(180deg,#ffc2d8,#f58fb6);--cream:#fff2f7}
+.tier2{bottom:104px;width:210px;--h:62px;--cake:linear-gradient(180deg,#ffd9a8,#ffb877);--cream:#fff6e6}
+.tier3{bottom:162px;width:150px;--h:48px;--cake:linear-gradient(180deg,#f8b6d6,#e877ac);--cream:#fff0f7}
+.berry{position:absolute;z-index:3;width:14px;height:14px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 32% 28%,#ff8f9f,#c62f52);box-shadow:0 2px 5px rgba(0,0,0,.25)}
+.berry::before{content:"";position:absolute;left:4px;top:-4px;width:8px;height:5px;border-radius:50% 50% 0 0;background:#67b56b}
+.candle{position:absolute;bottom:206px;width:8px;height:34px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff0f7 0 5px,#ff8fbb 5px 10px);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.flame{position:absolute;left:50%;top:-19px;width:12px;height:19px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(circle at 50% 68%,#fff6b0,#ffb43c 55%,#ff6f61);box-shadow:0 0 18px 5px rgba(255,170,70,.55);animation:flicker .16s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:translateX(-50%) scale(.9,.94) rotate(-3deg)}to{transform:translateX(-50%) scale(1.06,1.08) rotate(3deg)}}
+.cake.blown .flame{opacity:0;transform:translateX(-50%) scale(0);transition:opacity .35s ease,transform .35s ease;animation:none}
+.blow-meter{width:min(280px,70vw);height:8px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;border:1px solid var(--line)}
+.blow-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .1s linear}
+.wish-card{
+  margin-top:4px;padding:14px 22px;border-radius:14px;text-align:center;
+  background:rgba(255,255,255,.1);border:1px solid var(--line);
+  font-size:15px;letter-spacing:.08em;
+  opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;
+}
+.wish-card.show{opacity:1;transform:none}
+
+/* 幕四：信 */
+.paper{
+  width:min(94vw,640px);max-height:62vh;overflow-y:auto;
+  padding:clamp(24px,5vw,42px);border-radius:18px;
+  background:linear-gradient(155deg,#fffdf6,#fff3e4);color:#4c3240;
+  box-shadow:0 24px 70px rgba(0,0,0,.35);
+}
+.paper h2{font-size:20px;font-weight:500;letter-spacing:.1em;margin-bottom:18px;color:#9b466b}
+.line{font-size:15px;line-height:2.05;min-height:1.6em;margin:0 0 4px}
+.line.greeting{font-weight:600;font-size:17px}
+.line.highlight{color:#c24178;font-weight:600}
+.line.sign{text-align:right;margin-top:14px;font-weight:600}
+.cursor{display:inline-block;width:7px;height:1em;background:#c24178;vertical-align:-2px;animation:blink .9s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo-area{margin-top:18px;border-top:1px dashed rgba(155,70,107,.3);padding-top:14px}
+.upload-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid rgba(155,70,107,.35);color:#9b466b;font-size:13px;cursor:pointer}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
+.photo{margin:0;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#f3e5ec;opacity:0;animation:fadeUp .6s ease forwards}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tip{font-size:12px;color:#a78c9a;margin-top:10px}
+
+/* 幕五：终章 */
+.finale{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.finale-kicker{font-size:12px;letter-spacing:.42em;color:var(--muted)}
+.rainbow-text{
+  font-size:clamp(38px,9vw,82px);font-weight:600;letter-spacing:.04em;line-height:1.3;
+  background:linear-gradient(90deg,#ff7eb3,#ffd76e,#7ef0d0,#8ab6ff,#c79bff,#ff7eb3);
+  background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;
+}
+.rainbow-text span{display:inline-block;animation:wave 2.4s ease-in-out infinite}
+@keyframes shine{to{background-position:300% center}}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.final-wish{font-size:clamp(15px,3.4vw,20px);color:#ffe0ec;line-height:1.9;max-width:28em}
+.signature{font-size:13px;letter-spacing:.24em;color:var(--muted)}
+#soundToggle{position:fixed;right:16px;top:16px;z-index:70;font-size:12px;padding:8px 14px}
+@media (max-width:520px){
+  .cake{transform:scale(.86) rotateX(6deg);margin:-18px 0}
+  .paper{max-height:58vh}
+  .controls .btn{padding:11px 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<button class="btn" id="soundToggle" type="button" aria-label="开关背景音乐">声音：开</button>
+
+<main id="app">
+  <section class="scene active" id="s0" aria-label="开启">
+    <p class="eyebrow">a little surprise</p>
+    <h1 class="hero-title">致我最爱的人</h1>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="打开这封信">
+      <div class="env-back"></div>
+      <div class="env-letter"><strong>生日快乐</strong><small>OPEN FOR YOU</small></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal">LOVE</div>
+    </div>
+    <p class="hint" id="s0hint">点开这封信</p>
+    <button class="btn primary" id="toPiano" type="button" hidden>开始今晚的惊喜 →</button>
+  </section>
+
+  <section class="scene" id="s1" aria-label="钢琴">
+    <div class="scene-head">
+      <h2>先送你一首歌</h2>
+      <p>我弹给你听，也可以自己按一按琴键</p>
+    </div>
+    <div class="piano-wrap">
+      <div class="note-glow" id="noteGlow" aria-hidden="true"></div>
+      <div class="keys" id="keys" aria-label="可弹奏的钢琴键盘"></div>
+    </div>
+    <p class="hint">键盘 A S D F G H J K L 也能弹</p>
+    <div class="controls">
+      <button class="btn" id="togglePlay" type="button">暂停演奏</button>
+      <button class="btn primary" id="toCake" type="button">收下这首歌 →</button>
+    </div>
+  </section>
+
+  <section class="scene" id="s2" aria-label="蛋糕">
+    <div class="scene-head">
+      <h2>许个愿吧</h2>
+      <p id="micHint">正在准备麦克风…</p>
+    </div>
+    <div class="cake-stage">
+      <div class="cake" id="cake">
+        <div class="plate"></div>
+        <div class="tier tier1"><div class="top"></div><div class="body"></div></div>
+        <div class="tier tier2"><div class="top"></div><div class="body"></div></div>
+        <div class="tier tier3"><div class="top"></div><div class="body"></div></div>
+        <div class="berry" style="left:50px;bottom:118px"></div>
+        <div class="berry" style="left:138px;bottom:118px"></div>
+        <div class="berry" style="left:226px;bottom:118px"></div>
+        <div class="berry" style="left:78px;bottom:176px"></div>
+        <div class="berry" style="left:210px;bottom:176px"></div>
+      </div>
+      <div class="blow-meter" aria-hidden="true"><i id="blowFill"></i></div>
+      <div class="wish-card" id="wishCard">愿望我替你收好了</div>
+      <div class="controls">
+        <button class="btn" id="blowBtn" type="button">没麦克风？点这里吹灭</button>
+        <button class="btn primary" id="toLetter" type="button" hidden>拆开祝福 →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="s3" aria-label="祝福">
+    <article class="paper">
+      <h2>致我最爱的你</h2>
+      <div id="letterBody" aria-live="polite"></div>
+      <div class="photo-area">
+        <label class="upload-btn">添加我们的照片<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
+        <p class="tip">照片只在你的设备里显示，不会上传</p>
+        <div class="photo-grid" id="photoGrid"></div>
+      </div>
+    </article>
+    <div class="controls">
+      <button class="btn" id="skipType" type="button">跳过打字</button>
+      <button class="btn primary" id="toFinale" type="button">收下这份祝福 →</button>
+    </div>
+  </section>
+
+  <section class="scene" id="s4" aria-label="终章">
+    <div class="finale">
+      <p class="finale-kicker">HAPPY BIRTHDAY</p>
+      <h1 class="rainbow-text" id="finalTitle"></h1>
+      <p class="final-wish" id="finalWish"></p>
+      <p class="signature" id="signature"></p>
+      <button class="btn" id="replay" type="button">再看一遍</button>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+/* ====== 个性化配置：把这里改成你们自己的内容 ====== */
+const CONFIG = {
+  herName: "宝贝",
+  letterLines: [
+    { text: "亲爱的宝贝：", cls: "greeting" },
+    { text: "今天是你生日，我想先说一句——谢谢你。", cls: "" },
+    { text: "谢谢你把平凡的日子，过成有光的样子；", cls: "" },
+    { text: "谢谢我在偶尔笨拙的时候，你依然选择相信我。", cls: "" },
+    { text: "我不太会讲浪漫，", cls: "" },
+    { text: "但今晚这首钢琴、这支蜡烛、这封信，", cls: "" },
+    { text: "想替我把那句平时不好意思说的话，好好送到你心里。", cls: "" },
+    { text: "愿新的一岁，你的每个愿望都有人认真接住，", cls: "" },
+    { text: "而我，想一直做那个接住你的人。", cls: "highlight" },
+    { text: "生日快乐。", cls: "sign" }
+  ],
+  finalWish: "愿往后的每一年，你都依然眼里有光，心里有我。",
+  signature: "永远爱你的我"
+};
+/* ================================================ */
+
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const PAL = ["#ff7eb3", "#ffd76e", "#7ef0d0", "#8ab6ff", "#c79bff", "#ffffff"];
+
+/* ---------- 星空背景 ---------- */
+const bg = $("bgCanvas"), bgCtx = bg.getContext("2d");
+const fx = $("fxCanvas"), fxCtx = fx.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+let stars = [];
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  for (const c of [bg, fx]) { c.width = W * DPR; c.height = H * DPR; }
+  bgCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  fxCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  stars = Array.from({ length: Math.min(160, Math.round(W * H / 7000)) }, () => ({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 1.3 + 0.35, p: Math.random() * 6.28, s: 0.4 + Math.random()
+  }));
+  layoutBlackKeys();
+}
+function drawStars(t) {
+  bgCtx.clearRect(0, 0, W, H);
+  if (!document.hidden) {
+    for (const s of stars) {
+      bgCtx.globalAlpha = 0.2 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.001 * s.s + s.p));
+      bgCtx.fillStyle = "#ffffff";
+      bgCtx.beginPath(); bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); bgCtx.fill();
+    }
+  }
+  bgCtx.globalAlpha = 1;
+  requestAnimationFrame(drawStars);
+}
+
+/* ---------- 烟花与纸屑 ---------- */
+const parts = [];
+let fxRunning = false;
+function runFX() { if (!fxRunning) { fxRunning = true; requestAnimationFrame(tickFX); } }
+function explode(x, y, color) {
+  for (let i = 0; i < 62; i++) {
+    const a = (Math.PI * 2 * i) / 62 + (Math.random() - 0.5) * 0.18;
+    const s = 1.8 + Math.random() * 4.1;
+    parts.push({ type: "spark", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+      life: 1, color: Math.random() < 0.3 ? "#ffffff" : color, size: 1 + Math.random() * 1.7 });
+  }
+}
+function firework() {
+  const tx = W * (0.18 + Math.random() * 0.64);
+  const ty = H * (0.14 + Math.random() * 0.34);
+  parts.push({ type: "rocket", sx: tx + (Math.random() - 0.5) * 100, sy: H + 10,
+    tx, ty, t: 0, color: pick(PAL) });
+  runFX();
+}
+function confetti(n = 110) {
+  for (let i = 0; i < n; i++) {
+    parts.push({ type: "confetti", x: Math.random() * W, y: -20 - Math.random() * H * 0.5,
+      vx: (Math.random() - 0.5) * 2.2, vy: 1 + Math.random() * 2.4,
+      life: 1, color: pick(PAL), size: 4 + Math.random() * 6,
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.22 });
+  }
+  runFX();
+}
+function tickFX() {
+  fxCtx.clearRect(0, 0, W, H);
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+    if (p.type === "rocket") {
+      p.t += 0.035;
+      p.x = p.sx + (p.tx - p.sx) * p.t;
+      p.y = p.sy + (p.ty - p.sy) * p.t - 90 * Math.sin(p.t * Math.PI);
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath(); fxCtx.arc(p.x, p.y, 2.4, 0, Math.PI * 2); fxCtx.fill();
+      if (p.t >= 1) { explode(p.tx, p.ty, p.color); parts.splice(i, 1); }
+    } else if (p.type === "spark") {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.99; p.life -= 0.011;
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fxCtx.fill();
+    } else {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.02; p.rot += p.vr; p.life -= 0.0035;
+      fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+      fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+      fxCtx.restore();
+    }
+    if (p.life <= 0 || p.y > H + 50) parts.splice(i, 1);
+  }
+  fxCtx.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(tickFX); else fxRunning = false;
+}
+
+/* ---------- Web Audio 钢琴 ---------- */
+let audioCtx = null, master = null, muted = false;
+const NOTE_IDX = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 };
+function freq(note) {
+  const m = /^([A-G]#?)(\d)$/.exec(note);
+  return 440 * Math.pow(2, (((+m[2] + 1) * 12 + NOTE_IDX[m[1]]) - 69) / 12);
+}
+function ensureAudio() {
+  if (audioCtx) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audioCtx = new AC();
+  master = audioCtx.createGain();
+  master.gain.value = muted ? 0 : 0.55;
+  master.connect(audioCtx.destination);
+}
+function playNote(f, duration = 0.5, when = 0, velocity = 1) {
+  if (!audioCtx || muted) return;
+  const t = when || audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const overtone = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const og = audioCtx.createGain();
+  osc.type = "triangle"; osc.frequency.value = f;
+  overtone.type = "sine"; overtone.frequency.value = f * 2; overtone.detune.value = 4;
+  og.gain.value = 0.16;
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.3 * velocity, t + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(duration, 0.1));
+  osc.connect(gain); overtone.connect(og); og.connect(gain); gain.connect(master);
+  osc.start(t); overtone.start(t);
+  osc.stop(t + duration + 0.08); overtone.stop(t + duration + 0.08);
+}
+const MELODY = [
+  ["G4", .25], ["G4", .25], ["A4", .5], ["G4", .5], ["C5", .5], ["B4", 1],
+  ["G4", .25], ["G4", .25], ["A4", .5], ["G4", .5], ["D5", .5], ["C5", 1],
+  ["G4", .25], ["G4", .25], ["G5", .5], ["E5", .5], ["C5", .5], ["B4", .5], ["A4", 1],
+  ["F5", .25], ["F5", .25], ["E5", .5], ["C5", .5], ["D5", .5], ["C5", 1]
+];
+let playing = false, loopToken = 0;
+function playMelodyOnce() {
+  let t = audioCtx.currentTime + 0.08;
+  for (const [note, beat] of MELODY) {
+    const dur = beat * 0.52;
+    playNote(freq(note), Math.max(dur, 0.14), t);
+    const delay = Math.max(0, (t - audioCtx.currentTime) * 1000);
+    setTimeout(() => { if (current === 1) sparkleNote(); }, delay);
+    t += dur + 0.02;
+  }
+  return (t - audioCtx.currentTime) * 1000;
+}
+async function melodyLoop(token) {
+  while (playing && current === 1 && token === loopToken) {
+    const ms = playMelodyOnce();
+    await sleep(ms + 1100);
+  }
+}
+function startLoop() { playing = true; const token = ++loopToken; melodyLoop(token); }
+function stopLoop() { playing = false; loopToken++; }
+
+/* ---------- 可弹奏琴键 ---------- */
+const keysEl = $("keys"), glowEl = $("noteGlow");
+const whiteNotes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "D5", "E5", "F5", "G5", "A5", "B5"];
+const blackNotes = [
+  { note: "C#4", after: 0 }, { note: "D#4", after: 1 }, { note: "F#4", after: 3 },
+  { note: "G#4", after: 4 }, { note: "A#4", after: 5 }, { note: "C#5", after: 7 },
+  { note: "D#5", after: 8 }, { note: "F#5", after: 10 }, { note: "G#5", after: 11 }, { note: "A#5", after: 13 }
+];
+const keyMap = ["a", "s", "d", "f", "g", "h", "j", "k", "l", ";"];
+const blackMap = ["w", "e", "t", "y", "u", "o", "p", "[", "]", "\\"];
+function buildKeys() {
+  whiteNotes.forEach((n, i) => {
+    const el = document.createElement("div");
+    el.className = "white"; el.dataset.note = n;
+    if (i < keyMap.length) el.innerHTML = "<span>" + keyMap[i].toUpperCase() + "</span>";
+    bindKey(el, n); keysEl.appendChild(el);
+  });
+  blackNotes.forEach((b, i) => {
+    const el = document.createElement("div");
+    el.className = "black"; el.dataset.note = b.note; el.dataset.after = b.after;
+    el.title = b.note + " (" + blackMap[i].toUpperCase() + ")";
+    bindKey(el, b.note); keysEl.appendChild(el);
+  });
+  layoutBlackKeys();
+}
+function layoutBlackKeys() {
+  const whites = keysEl.querySelectorAll(".white");
+  if (!whites.length) return;
+  const inner = keysEl.clientWidth - 16;
+  const ww = inner / whiteNotes.length;
+  const bw = ww * 0.6;
+  keysEl.querySelectorAll(".black").forEach((el) => {
+    el.style.width = bw + "px";
+    el.style.left = (8 + (+el.dataset.after + 1) * ww - bw / 2) + "px";
+  });
+}
+function bindKey(el, note) {
+  const press = (e) => {
+    e.preventDefault();
+    ensureAudio();
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    playNote(freq(note), 0.65, 0, 1.1);
+    el.classList.add("active");
+    sparkleNote();
+    setTimeout(() => el.classList.remove("active"), 180);
+  };
+  el.addEventListener("pointerdown", press);
+}
+function sparkleNote() {
+  const s = document.createElement("span");
+  s.className = "note-spark"; s.textContent = "✦";
+  s.style.left = (8 + Math.random() * 84) + "%";
+  s.style.color = pick(PAL);
+  glowEl.appendChild(s);
+  setTimeout(() => s.remove(), 1550);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || current !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  let note = null;
+  const wi = keyMap.indexOf(k); if (wi >= 0) note = whiteNotes[wi];
+  const bi = blackMap.indexOf(k); if (bi >= 0) note = blackNotes[bi].note;
+  if (!note) return;
+  const el = keysEl.querySelector('[data-note="' + note + '"]');
+  if (el) el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true }));
+});
+
+/* ---------- 麦克风吹气 ---------- */
+let micStream = null, analyser = null, micData = null, micRAF = 0, blowFrames = 0, blown = false;
+async function enableMic() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $("micHint").textContent = "这里无法使用麦克风，点下方按钮也能吹灭";
+    return;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const src = ctx.createMediaStreamSource(micStream);
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+    src.connect(analyser);
+    micData = new Uint8Array(analyser.fftSize);
+    $("micHint").textContent = "对着麦克风吹气，把蜡烛吹灭吧";
+    trackBlow();
+  } catch (err) {
+    $("micHint").textContent = "麦克风没授权也没关系，点下方按钮就能吹灭";
+  }
+}
+function trackBlow() {
+  if (!analyser || blown) return;
+  analyser.getByteTimeDomainData(micData);
+  let sum = 0;
+  for (let i = 0; i < micData.length; i++) { const v = (micData[i] - 128) / 128; sum += v * v; }
+  const rms = Math.sqrt(sum / micData.length);
+  const level = Math.min(1, rms * 5);
+  $("blowFill").style.width = (level * 100) + "%";
+  blowFrames = level > 0.58 ? blowFrames + 1 : Math.max(0, blowFrames - 2);
+  if (blowFrames > 8) { blowOut(); return; }
+  micRAF = requestAnimationFrame(trackBlow);
+}
+function blowOut() {
+  if (blown) return;
+  blown = true;
+  cancelAnimationFrame(micRAF);
+  if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+  $("cake").classList.add("blown");
+  $("blowFill").style.width = "0%";
+  $("micHint").textContent = "愿望已经飞出去了";
+  for (let i = 0; i < 8; i++) setTimeout(() => firework(), i * 320);
+  setTimeout(() => confetti(120), 650);
+  setTimeout(() => {
+    $("wishCard").classList.add("show");
+    $("blowBtn").hidden = true;
+    $("toLetter").hidden = false;
+  }, 1000);
+}
+
+/* ---------- 逐字情书 ---------- */
+let typed = false, skipTyped = false;
+async function typeLetter() {
+  if (typed) return;
+  typed = true; skipTyped = false;
+  const body = $("letterBody");
+  body.textContent = "";
+  for (const line of CONFIG.letterLines) {
+    const p = document.createElement("p");
+    p.className = "line " + line.cls;
+    body.appendChild(p);
+    for (const ch of line.text) {
+      p.textContent += ch;
+      if (!skipTyped) await sleep(skipTyped ? 0 : 46);
+    }
+    if (!skipTyped) await sleep(150);
+  }
+  const cursor = document.createElement("span");
+  cursor.className = "cursor"; body.appendChild(cursor);
+}
+
+/* ---------- 照片墙 ---------- */
+$("photoInput").addEventListener("change", (e) => {
+  for (const file of e.target.files) {
+    if (!file.type.startsWith("image/")) continue;
+    const url = URL.createObjectURL(file);
+    const fig = document.createElement("figure");
+    fig.className = "photo";
+    const img = document.createElement("img");
+    img.src = url; img.alt = "我们的照片"; img.loading = "lazy";
+    fig.appendChild(img);
+    $("photoGrid").appendChild(fig);
+  }
+  e.target.value = "";
+});
+
+/* ---------- 场景流转 ---------- */
+const scenes = Array.from(document.querySelectorAll(".scene"));
+let current = 0;
+function goTo(i) {
+  scenes[current].classList.remove("active");
+  current = i;
+  scenes[i].classList.add("active");
+  if (i === 1) { ensureAudio(); if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); startLoop(); $("togglePlay").textContent = "暂停演奏"; }
+  else stopLoop();
+  if (i === 2 && !blowFrames) enableMic();
+  if (i === 3) typeLetter();
+  if (i === 4) showFinale();
+}
+function openEnvelope() {
+  const env = $("envelope");
+  if (env.classList.contains("open")) return;
+  env.classList.add("open");
+  ensureAudio();
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  $("s0hint").textContent = "今晚，只想让你开心";
+  setTimeout(() => { $("toPiano").hidden = false; }, 750);
+}
+function showFinale() {
+  const title = $("finalTitle");
+  title.textContent = "";
+  for (const [i, ch] of Array.from("生日快乐，" + CONFIG.herName).entries()) {
+    const span = document.createElement("span");
+    span.textContent = ch;
+    span.style.animationDelay = (i * 0.07) + "s";
+    title.appendChild(span);
+  }
+  $("finalWish").textContent = CONFIG.finalWish;
+  $("signature").textContent = CONFIG.signature;
+  for (let i = 0; i < 8; i++) setTimeout(() => firework(), i * 280);
+  setTimeout(() => confetti(150), 700);
+}
+
+$("envelope").addEventListener("click", openEnvelope);
+$("envelope").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); }
+});
+$("toPiano").addEventListener("click", () => goTo(1));
+$("toCake").addEventListener("click", () => goTo(2));
+$("blowBtn").addEventListener("click", blowOut);
+$("toLetter").addEventListener("click", () => goTo(3));
+$("skipType").addEventListener("click", () => { skipTyped = true; });
+$("toFinale").addEventListener("click", () => goTo(4));
+$("togglePlay").addEventListener("click", () => {
+  if (playing) { stopLoop(); $("togglePlay").textContent = "继续演奏"; }
+  else { startLoop(); $("togglePlay").textContent = "暂停演奏"; }
+});
+$("soundToggle").addEventListener("click", () => {
+  muted = !muted;
+  if (master) master.gain.setTargetAtTime(muted ? 0 : 0.55, audioCtx.currentTime, 0.05);
+  $("soundToggle").textContent = "声音：" + (muted ? "关" : "开");
+});
+$("replay").addEventListener("click", () => {
+  blown = false; blowFrames = 0; typed = false; skipTyped = false;
+  $("cake").classList.remove("blown");
+  $("wishCard").classList.remove("show");
+  $("blowBtn").hidden = false; $("toLetter").hidden = true;
+  $("blowFill").style.width = "0%";
+  parts.length = 0;
+  goTo(0);
+});
+window.addEventListener("resize", resize);
+
+buildKeys();
+resize();
+requestAnimationFrame(drawStars);
+</script>
+</body>
+</html>
