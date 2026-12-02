@@ -89,38 +89,18 @@ h1,h2,p{margin:0}
 .envelope.open .env-letter{transform:translateY(-62%) scale(1.04)}
 .envelope.open .seal{opacity:0;transition:opacity .3s}
 
-/* 幕二：紫色水晶三角钢琴 */
+/* 幕二：紫色水晶三角钢琴 —— 琴身与键盘一体成型 */
 .piano-wrap{position:relative;width:min(94vw,780px)}
 .crystal-piano{width:min(100%,660px);margin:0 auto;filter:drop-shadow(0 18px 30px rgba(124,58,237,.3))}
 .crystal-piano svg{width:100%;height:auto;display:block;overflow:visible}
-.note-glow{position:absolute;left:0;right:0;top:-96px;height:100px;pointer-events:none;overflow:visible}
+.note-glow{position:absolute;left:0;right:0;top:-70px;height:100px;pointer-events:none;overflow:visible}
 .note-spark{position:absolute;bottom:0;font-size:22px;color:#d8b4fe;animation:rise 1.5s ease-out forwards;text-shadow:0 0 18px rgba(192,132,252,.85)}
 @keyframes rise{0%{opacity:0;transform:translateY(12px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-78px) scale(1.15)}}
-.keys{
-  position:relative;display:flex;width:100%;height:clamp(110px,18vh,150px);
-  padding:8px;border-radius:10px;
-  background:linear-gradient(180deg,rgba(196,158,255,.35),rgba(91,52,150,.45));
-  border:1px solid rgba(214,183,255,.55);
-  box-shadow:0 18px 40px rgba(76,29,149,.35),inset 0 2px 10px rgba(255,255,255,.25);
-}
-.white{
-  flex:1;position:relative;min-width:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(226,210,255,.84));
-  border-radius:0 0 7px 7px;border-right:1px solid rgba(109,63,160,.3);
-  box-shadow:inset 0 -8px 14px rgba(124,58,237,.16),inset 0 2px 6px rgba(255,255,255,.9);
-  display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
-  cursor:pointer;transition:background .12s ease,transform .12s ease,box-shadow .12s ease;
-}
-.white:last-child{border-right:0}
-.white span{font-size:11px;color:#8b6bb0;pointer-events:none}
-.white.active{background:linear-gradient(180deg,#ffffff,#c9a2ff);box-shadow:inset 0 -8px 18px rgba(147,51,234,.45),0 0 16px rgba(192,132,252,.8);transform:translateY(2px)}
-.black{
-  position:absolute;top:8px;height:58%;z-index:2;
-  background:linear-gradient(180deg,#7c3aed,#3b1d6e);
-  border-radius:0 0 6px 6px;box-shadow:0 6px 14px rgba(46,16,101,.6),inset 0 2px 4px rgba(255,255,255,.25);
-  cursor:pointer;transition:background .12s ease,transform .12s ease,box-shadow .12s ease;
-}
-.black.active{background:linear-gradient(180deg,#c084fc,#7c3aed);box-shadow:0 0 18px rgba(192,132,252,.85);transform:translateY(2px)}
+.key-white{fill:url(#cpWhiteKey);stroke:#bda3de;stroke-width:.6;cursor:pointer;transition:fill .12s ease}
+.key-white.active{fill:#d8b4fe}
+.key-black{fill:url(#cpBlackKey);stroke:#9d4edd;stroke-width:.7;cursor:pointer;transition:fill .12s ease}
+.key-black.active{fill:#c084fc}
+.key-label{fill:#8b6bb0;font-size:11px;font-family:inherit;text-anchor:middle;pointer-events:none}
 .controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
 /* 幕三：蛋糕 —— 双层奶油蛋糕，蛋糕体、奶油波与裱花彼此重叠连成一体 */
@@ -219,21 +199,21 @@ h1,h2,p{margin:0}
     </div>
     <div class="piano-wrap">
       <div class="note-glow" id="noteGlow" aria-hidden="true"></div>
-      <div class="crystal-piano" aria-hidden="true">
-        <svg viewBox="0 0 800 400" role="presentation">
+      <div class="crystal-piano">
+        <svg viewBox="0 0 760 500" role="group" aria-label="紫色水晶三角钢琴，点击琴键即可弹奏">
           <defs>
             <linearGradient id="cpTop" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f6ecff" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#a855f7" stop-opacity=".62"/>
+              <stop offset="0" stop-color="#f6ecff" stop-opacity=".58"/>
+              <stop offset="1" stop-color="#a855f7" stop-opacity=".66"/>
             </linearGradient>
             <linearGradient id="cpSide" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#8b3fd0" stop-opacity=".95"/>
+              <stop offset="0" stop-color="#8b3fd0" stop-opacity=".96"/>
               <stop offset="1" stop-color="#3b0764" stop-opacity=".98"/>
             </linearGradient>
             <linearGradient id="cpLid" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fbf7ff" stop-opacity=".92"/>
-              <stop offset=".5" stop-color="#c9a2ff" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#8b5cf6" stop-opacity=".5"/>
+              <stop offset="0" stop-color="#fbf7ff" stop-opacity=".94"/>
+              <stop offset=".5" stop-color="#c9a2ff" stop-opacity=".58"/>
+              <stop offset="1" stop-color="#8b5cf6" stop-opacity=".55"/>
             </linearGradient>
             <linearGradient id="cpLeg" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stop-color="#4c1d95" stop-opacity=".96"/>
@@ -246,48 +226,63 @@ h1,h2,p{margin:0}
               <stop offset=".45" stop-color="#e0a53f"/>
               <stop offset="1" stop-color="#9a5410"/>
             </radialGradient>
-            <path id="cpBody" d="M120 300 L190 110 C205 72 300 55 420 60 C560 66 650 110 672 190 C680 230 650 275 610 300 Z"/>
+            <linearGradient id="cpWhiteKey" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".7" stop-color="#f1e6ff"/>
+              <stop offset="1" stop-color="#d9c2f5"/>
+            </linearGradient>
+            <linearGradient id="cpBlackKey" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7c3aed"/>
+              <stop offset="1" stop-color="#3b1d6e"/>
+            </linearGradient>
+            <linearGradient id="cpKeyBed" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6d28d9"/>
+              <stop offset="1" stop-color="#3b0764"/>
+            </linearGradient>
+            <path id="cpBody" d="M100 290 L175 105 C190 68 285 50 405 55 C545 60 635 100 657 180 C665 220 655 265 660 290 Z"/>
           </defs>
 
-          <ellipse cx="400" cy="372" rx="270" ry="12" fill="#160525" opacity=".55"/>
+          <ellipse cx="380" cy="462" rx="270" ry="12" fill="#160525" opacity=".55"/>
 
-          <path d="M630 182 L652 184 L668 316 L650 316 Z" fill="url(#cpLeg)" stroke="#9d4edd" stroke-width="1"/>
-          <path d="M148 296 L178 296 L172 366 L144 366 Z" fill="url(#cpLeg)" stroke="#9d4edd" stroke-width="1"/>
-          <path d="M578 296 L608 296 L614 366 L586 366 Z" fill="url(#cpLeg)" stroke="#9d4edd" stroke-width="1"/>
+          <path d="M578 300 L602 300 L610 396 L588 396 Z" fill="url(#cpLeg)" stroke="#9d4edd" stroke-width="1"/>
+          <path d="M126 392 L158 392 L150 458 L120 458 Z" fill="url(#cpLeg)" stroke="#9d4edd" stroke-width="1"/>
+          <path d="M602 392 L634 392 L640 458 L610 458 Z" fill="url(#cpLeg)" stroke="#9d4edd" stroke-width="1"/>
           <g fill="#ffffff" opacity=".3">
-            <path d="M153 300 L160 300 L156 360 L149 360 Z"/>
-            <path d="M583 300 L590 300 L596 360 L589 360 Z"/>
-            <path d="M635 188 L641 188 L656 312 L649 312 Z"/>
+            <path d="M131 396 L138 396 L130 454 L123 454 Z"/>
+            <path d="M607 396 L614 396 L621 454 L614 454 Z"/>
           </g>
 
-          <use href="#cpBody" transform="translate(0,16)" fill="url(#cpSide)" stroke="#4c1d95" stroke-width="1.5"/>
+          <use href="#cpBody" transform="translate(0,14)" fill="url(#cpSide)" stroke="#4c1d95" stroke-width="1.5"/>
           <use href="#cpBody" fill="url(#cpTop)" stroke="#d8b4fe" stroke-width="2.5"/>
 
-          <ellipse cx="392" cy="196" rx="196" ry="70" fill="url(#cpGold)" opacity=".9"/>
-          <ellipse cx="392" cy="196" rx="196" ry="70" fill="none" stroke="#ffe0a0" stroke-opacity=".7" stroke-width="2"/>
+          <ellipse cx="386" cy="190" rx="188" ry="66" fill="url(#cpGold)" opacity=".9"/>
+          <ellipse cx="386" cy="190" rx="188" ry="66" fill="none" stroke="#ffe0a0" stroke-opacity=".7" stroke-width="2"/>
           <g stroke="#fff0c0" stroke-opacity=".62" stroke-width="1.3" fill="none">
-            <path d="M392 196 L206 148"/><path d="M392 196 L232 132"/><path d="M392 196 L262 118"/>
-            <path d="M392 196 L296 108"/><path d="M392 196 L330 102"/><path d="M392 196 L364 100"/>
-            <path d="M392 196 L400 102"/><path d="M392 196 L436 106"/><path d="M392 196 L470 116"/>
-            <path d="M392 196 L504 132"/><path d="M392 196 L536 152"/><path d="M392 196 L562 176"/>
+            <path d="M386 190 L204 146"/><path d="M386 190 L232 130"/><path d="M386 190 L262 116"/>
+            <path d="M386 190 L296 106"/><path d="M386 190 L330 100"/><path d="M386 190 L364 98"/>
+            <path d="M386 190 L400 98"/><path d="M386 190 L436 102"/><path d="M386 190 L470 112"/>
+            <path d="M386 190 L504 128"/><path d="M386 190 L536 148"/><path d="M386 190 L566 172"/>
           </g>
           <g fill="#ffd583" opacity=".9">
-            <circle cx="206" cy="148" r="3"/><circle cx="262" cy="118" r="3"/><circle cx="330" cy="102" r="3"/>
-            <circle cx="400" cy="102" r="3"/><circle cx="470" cy="116" r="3"/><circle cx="536" cy="152" r="3"/>
+            <circle cx="204" cy="146" r="3"/><circle cx="262" cy="116" r="3"/><circle cx="330" cy="100" r="3"/>
+            <circle cx="400" cy="98" r="3"/><circle cx="470" cy="112" r="3"/><circle cx="536" cy="148" r="3"/>
           </g>
 
-          <path d="M128 294 L192 110 L545 30 L640 196 Z" fill="url(#cpLid)" stroke="#c9a2ff" stroke-width="2.5"/>
-          <path d="M192 110 L545 30 L520 74 L206 146 Z" fill="#ffffff" opacity=".2"/>
-          <path d="M128 294 L206 146 L214 152 L142 296 Z" fill="#ffffff" opacity=".14"/>
-          <path d="M545 30 L640 196 L628 198 L534 36 Z" fill="#6d28d9" opacity=".55"/>
+          <path d="M118 288 L188 108 L535 28 L630 190 Z" fill="url(#cpLid)" stroke="#c9a2ff" stroke-width="2.5"/>
+          <path d="M188 108 L535 28 L510 72 L202 144 Z" fill="#ffffff" opacity=".2"/>
+          <path d="M118 288 L202 144 L210 150 L132 290 Z" fill="#ffffff" opacity=".14"/>
+          <path d="M535 28 L630 190 L618 192 L525 34 Z" fill="#6d28d9" opacity=".55"/>
 
-          <path d="M404 214 L466 98" stroke="#e9d5ff" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="466" cy="98" r="6" fill="#f5eaff" stroke="#a855f7" stroke-width="1.5"/>
+          <path d="M398 210 L460 94" stroke="#e9d5ff" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="460" cy="94" r="6" fill="#f5eaff" stroke="#a855f7" stroke-width="1.5"/>
 
-          <path d="M206 148 C300 176 480 176 578 148" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="2"/>
+          <rect x="100" y="284" width="560" height="116" rx="6" fill="url(#cpKeyBed)" stroke="#d8b4fe" stroke-width="2.5"/>
+          <rect x="106" y="290" width="548" height="98" rx="3" fill="#2d0f4e" opacity=".55"/>
+          <g id="keys"></g>
+          <path d="M100 388 L660 388 L660 400 L100 400 Z" fill="url(#cpSide)" stroke="#d8b4fe" stroke-width="1.5"/>
+          <path d="M106 391 L654 391" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.5"/>
         </svg>
       </div>
-      <div class="keys" id="keys" aria-label="可弹奏的紫色水晶钢琴键盘"></div>
     </div>
     <p class="hint">键盘 A S D F G H J K L 也能弹，音色是八音盒</p>
     <div class="controls">
@@ -453,7 +448,6 @@ function resize() {
     x: Math.random() * W, y: Math.random() * H,
     r: Math.random() * 1.3 + 0.35, p: Math.random() * 6.28, s: 0.4 + Math.random()
   }));
-  layoutBlackKeys();
 }
 function drawStars(t) {
   bgCtx.clearRect(0, 0, W, H);
@@ -625,34 +619,47 @@ const whiteNotes = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "D5", "E5", 
 const blackNotes = [
   { note: "C#4", after: 0 }, { note: "D#4", after: 1 }, { note: "F#4", after: 3 },
   { note: "G#4", after: 4 }, { note: "A#4", after: 5 }, { note: "C#5", after: 7 },
-  { note: "D#5", after: 8 }, { note: "F#5", after: 10 }, { note: "G#5", after: 11 }, { note: "A#5", after: 13 }
+  { note: "D#5", after: 8 }, { note: "F#5", after: 10 }, { note: "G#5", after: 11 }, { note: "A#5", after: 12 }
 ];
 const keyMap = ["a", "s", "d", "f", "g", "h", "j", "k", "l", ";"];
 const blackMap = ["w", "e", "t", "y", "u", "o", "p", "[", "]", "\\"];
 function buildKeys() {
+  const NS = "http://www.w3.org/2000/svg";
+  const x0 = 112, y0 = 294, ww = 536 / whiteNotes.length;
   whiteNotes.forEach((n, i) => {
-    const el = document.createElement("div");
-    el.className = "white"; el.dataset.note = n;
-    if (i < keyMap.length) el.innerHTML = "<span>" + keyMap[i].toUpperCase() + "</span>";
-    bindKey(el, n); keysEl.appendChild(el);
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("class", "key-white");
+    r.setAttribute("data-note", n);
+    r.setAttribute("x", (x0 + i * ww).toFixed(2));
+    r.setAttribute("y", y0);
+    r.setAttribute("width", (ww - 1).toFixed(2));
+    r.setAttribute("height", 92);
+    r.setAttribute("rx", 2);
+    bindKey(r, n);
+    keysEl.appendChild(r);
+    if (i < keyMap.length) {
+      const t = document.createElementNS(NS, "text");
+      t.setAttribute("class", "key-label");
+      t.setAttribute("x", (x0 + i * ww + ww / 2).toFixed(2));
+      t.setAttribute("y", 378);
+      t.textContent = keyMap[i].toUpperCase();
+      keysEl.appendChild(t);
+    }
   });
   blackNotes.forEach((b, i) => {
-    const el = document.createElement("div");
-    el.className = "black"; el.dataset.note = b.note; el.dataset.after = b.after;
-    el.title = b.note + " (" + blackMap[i].toUpperCase() + ")";
-    bindKey(el, b.note); keysEl.appendChild(el);
-  });
-  layoutBlackKeys();
-}
-function layoutBlackKeys() {
-  const whites = keysEl.querySelectorAll(".white");
-  if (!whites.length) return;
-  const inner = keysEl.clientWidth - 16;
-  const ww = inner / whiteNotes.length;
-  const bw = ww * 0.6;
-  keysEl.querySelectorAll(".black").forEach((el) => {
-    el.style.width = bw + "px";
-    el.style.left = (8 + (+el.dataset.after + 1) * ww - bw / 2) + "px";
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("class", "key-black");
+    r.setAttribute("data-note", b.note);
+    r.setAttribute("x", (x0 + (b.after + 1) * ww - 11.5).toFixed(2));
+    r.setAttribute("y", y0);
+    r.setAttribute("width", 23);
+    r.setAttribute("height", 56);
+    r.setAttribute("rx", 3);
+    const title = document.createElementNS(NS, "title");
+    title.textContent = b.note + " (" + blackMap[i].toUpperCase() + ")";
+    r.appendChild(title);
+    bindKey(r, b.note);
+    keysEl.appendChild(r);
   });
 }
 function bindKey(el, note) {
