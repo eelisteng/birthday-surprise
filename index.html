@@ -89,35 +89,38 @@ h1,h2,p{margin:0}
 .envelope.open .env-letter{transform:translateY(-62%) scale(1.04)}
 .envelope.open .seal{opacity:0;transition:opacity .3s}
 
-/* 幕二：钢琴 */
+/* 幕二：紫色水晶三角钢琴 */
 .piano-wrap{position:relative;width:min(94vw,780px)}
-.note-glow{position:absolute;left:0;right:0;top:-90px;height:100px;pointer-events:none;overflow:visible}
-.note-spark{position:absolute;bottom:0;font-size:22px;color:var(--gold);animation:rise 1.5s ease-out forwards;text-shadow:0 0 18px rgba(255,215,110,.75)}
+.crystal-piano{width:100%;filter:drop-shadow(0 18px 30px rgba(124,58,237,.3))}
+.crystal-piano svg{width:100%;height:auto;display:block;overflow:visible}
+.note-glow{position:absolute;left:0;right:0;top:-96px;height:100px;pointer-events:none;overflow:visible}
+.note-spark{position:absolute;bottom:0;font-size:22px;color:#d8b4fe;animation:rise 1.5s ease-out forwards;text-shadow:0 0 18px rgba(192,132,252,.85)}
 @keyframes rise{0%{opacity:0;transform:translateY(12px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-78px) scale(1.15)}}
 .keys{
-  position:relative;display:flex;width:100%;height:clamp(140px,24vh,190px);
-  padding:8px;border-radius:16px;
-  background:rgba(255,255,255,.09);border:1px solid var(--line);
-  box-shadow:0 20px 50px rgba(0,0,0,.28);
+  position:relative;display:flex;width:100%;height:clamp(110px,18vh,150px);
+  padding:8px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(196,158,255,.35),rgba(91,52,150,.45));
+  border:1px solid rgba(214,183,255,.55);
+  box-shadow:0 18px 40px rgba(76,29,149,.35),inset 0 2px 10px rgba(255,255,255,.25);
 }
 .white{
   flex:1;position:relative;min-width:0;
-  background:linear-gradient(180deg,#fffdfd,#f1e5ee);
-  border-radius:0 0 9px 9px;border-right:1px solid rgba(90,50,70,.18);
-  box-shadow:inset 0 -8px 12px rgba(120,70,100,.08);
-  display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;
-  cursor:pointer;transition:background .12s ease,transform .12s ease;
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(226,210,255,.84));
+  border-radius:0 0 7px 7px;border-right:1px solid rgba(109,63,160,.3);
+  box-shadow:inset 0 -8px 14px rgba(124,58,237,.16),inset 0 2px 6px rgba(255,255,255,.9);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
+  cursor:pointer;transition:background .12s ease,transform .12s ease,box-shadow .12s ease;
 }
 .white:last-child{border-right:0}
-.white span{font-size:11px;color:#a98fa2;pointer-events:none}
-.white.active{background:linear-gradient(180deg,#ffe1ec,#ff9ec4);transform:translateY(2px)}
+.white span{font-size:11px;color:#8b6bb0;pointer-events:none}
+.white.active{background:linear-gradient(180deg,#ffffff,#c9a2ff);box-shadow:inset 0 -8px 18px rgba(147,51,234,.45),0 0 16px rgba(192,132,252,.8);transform:translateY(2px)}
 .black{
   position:absolute;top:8px;height:58%;z-index:2;
-  background:linear-gradient(180deg,#46344f,#160f26);
-  border-radius:0 0 7px 7px;box-shadow:0 6px 12px rgba(0,0,0,.5);
-  cursor:pointer;transition:background .12s ease,transform .12s ease;
+  background:linear-gradient(180deg,#7c3aed,#3b1d6e);
+  border-radius:0 0 6px 6px;box-shadow:0 6px 14px rgba(46,16,101,.6),inset 0 2px 4px rgba(255,255,255,.25);
+  cursor:pointer;transition:background .12s ease,transform .12s ease,box-shadow .12s ease;
 }
-.black.active{background:linear-gradient(180deg,#ff9ec4,#b83e73);transform:translateY(2px)}
+.black.active{background:linear-gradient(180deg,#c084fc,#7c3aed);box-shadow:0 0 18px rgba(192,132,252,.85);transform:translateY(2px)}
 .controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
 /* 幕三：蛋糕 —— 双层奶油蛋糕，蛋糕体、奶油波与裱花彼此重叠连成一体 */
@@ -216,9 +219,51 @@ h1,h2,p{margin:0}
     </div>
     <div class="piano-wrap">
       <div class="note-glow" id="noteGlow" aria-hidden="true"></div>
-      <div class="keys" id="keys" aria-label="可弹奏的钢琴键盘"></div>
+      <div class="crystal-piano" aria-hidden="true">
+        <svg viewBox="0 0 760 230" role="presentation">
+          <defs>
+            <linearGradient id="crystalBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9d5ff" stop-opacity=".82"/>
+              <stop offset=".45" stop-color="#a855f7" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#6d28d9" stop-opacity=".78"/>
+            </linearGradient>
+            <linearGradient id="crystalLid" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5f3ff" stop-opacity=".88"/>
+              <stop offset=".45" stop-color="#c4b5fd" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#8b5cf6" stop-opacity=".62"/>
+            </linearGradient>
+            <linearGradient id="crystalLeg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4c1d95" stop-opacity=".85"/>
+              <stop offset=".5" stop-color="#c084fc" stop-opacity=".72"/>
+              <stop offset="1" stop-color="#5b21b6" stop-opacity=".85"/>
+            </linearGradient>
+            <linearGradient id="crystalRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#faf5ff"/><stop offset="1" stop-color="#9d4edd"/>
+            </linearGradient>
+          </defs>
+          <g opacity=".9">
+            <path d="M128 180 L150 180 L142 226 L132 226 Z" fill="url(#crystalLeg)"/>
+            <path d="M386 182 L410 182 L404 228 L392 228 Z" fill="url(#crystalLeg)"/>
+            <path d="M634 176 L658 176 L668 224 L654 224 Z" fill="url(#crystalLeg)"/>
+          </g>
+          <path d="M70 150 C90 96 150 74 230 70 C340 64 470 70 560 96 C620 114 670 130 690 150 C700 162 686 178 660 182 L110 184 C80 184 64 172 70 150 Z" fill="url(#crystalBody)" stroke="url(#crystalRim)" stroke-width="2.5"/>
+          <path d="M92 146 C120 104 178 88 250 84 C350 78 460 86 548 110" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+          <path d="M158 104 C225 62 360 48 505 52 L602 28 L556 112 C410 96 265 100 158 124 Z" fill="url(#crystalLid)" stroke="#d8b4fe" stroke-width="2"/>
+          <path d="M170 100 C250 66 370 56 500 58" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="2"/>
+          <path d="M556 112 L602 28" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+          <path d="M500 108 L574 42" stroke="#e9d5ff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+          <g stroke="#e9d5ff" stroke-opacity=".55" stroke-width="1">
+            <path d="M180 142 L620 150"/><path d="M180 148 L626 156"/>
+            <path d="M182 154 L628 162"/><path d="M185 160 L626 168"/>
+          </g>
+          <path d="M240 82 L300 132 L360 76 Z" fill="#ffffff" opacity=".12"/>
+          <path d="M470 76 L530 138 L586 96 Z" fill="#ffffff" opacity=".1"/>
+          <path d="M96 166 C240 178 500 180 674 166" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="keys" id="keys" aria-label="可弹奏的紫色水晶钢琴键盘"></div>
     </div>
-    <p class="hint">键盘 A S D F G H J K L 也能弹</p>
+    <p class="hint">键盘 A S D F G H J K L 也能弹，音色是八音盒</p>
     <div class="controls">
       <button class="btn" id="togglePlay" type="button">暂停演奏</button>
       <button class="btn primary" id="toCake" type="button">收下这首歌 →</button>
@@ -468,25 +513,57 @@ function ensureAudio() {
   if (!AC) return;
   audioCtx = new AC();
   master = audioCtx.createGain();
-  master.gain.value = muted ? 0 : 0.55;
+  master.gain.value = muted ? 0 : 0.5;
   master.connect(audioCtx.destination);
+  const delay = audioCtx.createDelay(0.5);
+  delay.delayTime.value = 0.19;
+  const feedback = audioCtx.createGain();
+  feedback.gain.value = 0.16;
+  const wet = audioCtx.createGain();
+  wet.gain.value = 0.14;
+  master.connect(delay);
+  delay.connect(feedback);
+  feedback.connect(delay);
+  delay.connect(wet);
+  wet.connect(audioCtx.destination);
+}
+let noiseBuffer = null;
+function getNoiseBuffer() {
+  if (noiseBuffer) return noiseBuffer;
+  const len = Math.floor(audioCtx.sampleRate * 0.03);
+  noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  return noiseBuffer;
 }
 function playNote(f, duration = 0.5, when = 0, velocity = 1) {
   if (!audioCtx || muted) return;
   const t = when || audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const overtone = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  const og = audioCtx.createGain();
-  osc.type = "triangle"; osc.frequency.value = f;
-  overtone.type = "sine"; overtone.frequency.value = f * 2; overtone.detune.value = 4;
-  og.gain.value = 0.16;
-  gain.gain.setValueAtTime(0.0001, t);
-  gain.gain.exponentialRampToValueAtTime(0.3 * velocity, t + 0.012);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(duration, 0.1));
-  osc.connect(gain); overtone.connect(og); og.connect(gain); gain.connect(master);
-  osc.start(t); overtone.start(t);
-  osc.stop(t + duration + 0.08); overtone.stop(t + duration + 0.08);
+  const out = audioCtx.createGain();
+  out.gain.value = 0.24 * velocity;
+  out.connect(master);
+  const decay = Math.max(duration * 1.8, 0.9);
+  const partials = [[1, 1], [2.01, 0.4], [3.93, 0.17], [5.42, 0.08]];
+  for (const [ratio, amp] of partials) {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = f * ratio;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(amp, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    osc.connect(g); g.connect(out);
+    osc.start(t); osc.stop(t + decay + 0.05);
+  }
+  const tick = audioCtx.createBufferSource();
+  tick.buffer = getNoiseBuffer();
+  const hp = audioCtx.createBiquadFilter();
+  hp.type = "highpass"; hp.frequency.value = 3200;
+  const tg = audioCtx.createGain();
+  tg.gain.setValueAtTime(0.05 * velocity, t);
+  tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+  tick.connect(hp); hp.connect(tg); tg.connect(out);
+  tick.start(t);
 }
 const MELODY = [
   ["G4", .25], ["G4", .25], ["A4", .5], ["G4", .5], ["C5", .5], ["B4", 1],
@@ -728,7 +805,7 @@ $("togglePlay").addEventListener("click", () => {
 });
 $("soundToggle").addEventListener("click", () => {
   muted = !muted;
-  if (master) master.gain.setTargetAtTime(muted ? 0 : 0.55, audioCtx.currentTime, 0.05);
+  if (master) master.gain.setTargetAtTime(muted ? 0 : 0.5, audioCtx.currentTime, 0.05);
   $("soundToggle").textContent = "声音：" + (muted ? "关" : "开");
 });
 $("replay").addEventListener("click", () => {
