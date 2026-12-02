@@ -113,40 +113,20 @@ h1,h2,p{margin:0}
 .black.active{background:linear-gradient(180deg,#ff9ec4,#b83e73);transform:translateY(2px)}
 .controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
-/* 幕三：蛋糕 —— 参考图：白色奶油、青提荔枝、绿叶与金色小牌 */
+/* 幕三：蛋糕 —— 双层奶油蛋糕，蛋糕体、奶油波与裱花彼此重叠连成一体 */
 .cake-stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
-.cake{position:relative;width:300px;height:300px;transform:rotateX(4deg);transform-style:preserve-3d}
-.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:322px;height:30px;border-radius:50%;background:linear-gradient(#fffdf8,#d8d2c8);box-shadow:0 18px 34px rgba(0,0,0,.4)}
-.pipe{position:absolute;z-index:2;left:13px;bottom:14px;width:274px;height:34px;border-radius:50%;background:linear-gradient(180deg,#bcd3a3,#7d9e62);box-shadow:inset 0 -4px 8px rgba(50,80,30,.25),0 3px 8px rgba(0,0,0,.2)}
-.pipe::after{content:"";position:absolute;inset:5px 6px 3px;border-radius:50%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,transparent 2px 9px)}
-.cake-body{
-  position:absolute;z-index:1;left:18px;bottom:24px;width:264px;height:158px;
-  border-radius:8px 8px 46% 46%/8px 8px 17% 17%;
-  background:
-    radial-gradient(circle at 22% 28%,rgba(255,255,255,.85) 0 14px,transparent 15px),
-    radial-gradient(circle at 68% 22%,rgba(255,255,255,.7) 0 12px,transparent 13px),
-    radial-gradient(circle at 44% 62%,rgba(255,255,255,.7) 0 16px,transparent 17px),
-    linear-gradient(180deg,#fffefa 0%,#f7f5ee 58%,#eae7dc 100%);
-  box-shadow:inset 0 -18px 26px rgba(70,60,40,.08),0 10px 22px rgba(0,0,0,.18);
-}
-.cake-top{position:absolute;z-index:1;left:18px;bottom:172px;width:264px;height:54px;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#fffefb 0%,#f5f2e8 62%,#e6e2d5 100%);box-shadow:inset 0 -8px 14px rgba(70,60,40,.1)}
-.fruit{position:absolute;z-index:4;border-radius:50%;box-shadow:inset -5px -7px 11px rgba(50,80,25,.25),inset 4px 5px 9px rgba(255,255,255,.65),0 4px 9px rgba(0,0,0,.2)}
-.grape{background:radial-gradient(circle at 32% 26%,#e6f5b8 0%,#b4d873 42%,#7faa48 78%,#5f8434 100%)}
-.lychee{background:radial-gradient(circle at 32% 26%,#ffffff 0%,#f6f3e9 55%,#dcd7c6 100%)}
-.leaf{position:absolute;z-index:5;width:28px;height:11px;border-radius:100% 0 100% 0;background:linear-gradient(90deg,#6f9a55,#365c31);transform-origin:left center;box-shadow:0 2px 4px rgba(0,0,0,.18)}
-.leaf.light{background:linear-gradient(90deg,#a9c88a,#5d8a4c)}
-.flower{position:absolute;z-index:6;width:9px;height:9px;border-radius:50%;background:#fffdf0;box-shadow:0 0 0 2px rgba(255,255,255,.45),0 1px 3px rgba(0,0,0,.15)}
-.flower::before,.flower::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#f3e9b8}
-.flower::before{left:2px;top:2px}
-.flower::after{left:-2px;top:3px}
-.plaque{position:absolute;z-index:7;left:96px;bottom:104px;transform:rotate(-4deg);padding:5px 12px;border:1px solid #b98935;border-radius:3px;background:linear-gradient(135deg,#ffefb6,#dfb25e 60%,#c99842);color:#6d4a1a;font-size:10px;letter-spacing:.2em;font-weight:600;box-shadow:0 3px 9px rgba(0,0,0,.3)}
-.candle{position:absolute;z-index:8;left:50%;bottom:236px;width:10px;height:42px;transform:translateX(-50%);border-radius:4px;background:repeating-linear-gradient(45deg,#fffdf6 0 6px,#ead9c4 6px 12px);box-shadow:0 3px 7px rgba(0,0,0,.3)}
-.candle::before{content:"";position:absolute;left:50%;top:-5px;transform:translateX(-50%);width:2px;height:6px;background:#4a3b33}
-.flame{position:absolute;left:50%;top:-23px;width:13px;height:20px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(circle at 50% 68%,#fffbd0,#ffc24f 50%,#ff7a45);box-shadow:0 0 20px 6px rgba(255,180,80,.6);animation:flicker .17s ease-in-out infinite alternate}
-@keyframes flicker{from{transform:translateX(-50%) scale(.9,.94) rotate(-3deg)}to{transform:translateX(-50%) scale(1.07,1.09) rotate(3deg)}}
-.cake.blown .flame{opacity:0;transform:translateX(-50%) scale(0);transition:opacity .3s ease,transform .3s ease;animation:none}
-.cake.blown .candle::after{content:"";position:absolute;left:50%;top:-26px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.6);animation:smoke 1.8s ease-out forwards}
-@keyframes smoke{0%{opacity:.75;transform:translate(-50%,0) scale(.5)}100%{opacity:0;transform:translate(-50%,-46px) scale(3)}}
+.cake{position:relative;width:min(88vw,340px)}
+.cake svg{width:100%;height:auto;display:block;overflow:visible}
+.piping circle{fill:url(#pipeBlue);stroke:#9dbfdf;stroke-width:.7}
+.wave{fill:#fff2f8;stroke:#f0d4e2;stroke-width:.8}
+.wave.blue{fill:#eaf3fc;stroke:#bcd6ee}
+.sprinkle{stroke-width:2.4;stroke-linecap:round;opacity:.85}
+.flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker .17s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:scale(.92,.95) rotate(-3deg)}to{transform:scale(1.06,1.09) rotate(3deg)}}
+.cake.blown .flame{opacity:0;transform:scale(0);animation:none;transition:opacity .3s ease,transform .3s ease}
+.smoke{opacity:0;transform-box:fill-box;transform-origin:center bottom}
+.cake.blown .smoke{animation:smokeUp 1.8s ease-out forwards}
+@keyframes smokeUp{0%{opacity:.65;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-42px) scale(2.4)}}
 .blow-meter{width:min(280px,70vw);height:8px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;border:1px solid var(--line)}
 .blow-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .1s linear}
 .wish-card{
@@ -195,7 +175,7 @@ h1,h2,p{margin:0}
 .signature{font-size:13px;letter-spacing:.24em;color:var(--muted)}
 #soundToggle{position:fixed;right:16px;top:16px;z-index:70;font-size:12px;padding:8px 14px}
 @media (max-width:520px){
-  .cake{transform:scale(.86) rotateX(4deg);margin:-18px 0}
+  .cake{width:min(92vw,320px)}
   .paper{max-height:58vh}
   .controls .btn{padding:11px 18px}
 }
@@ -247,40 +227,89 @@ h1,h2,p{margin:0}
     </div>
     <div class="cake-stage">
       <div class="cake" id="cake">
-        <div class="plate"></div>
-        <div class="pipe"></div>
-        <div class="cake-body"></div>
-        <div class="cake-top"></div>
-        <div class="fruit lychee" style="left:60px;bottom:246px;width:36px;height:36px"></div>
-        <div class="fruit grape" style="left:176px;bottom:258px;width:34px;height:34px"></div>
-        <div class="fruit grape" style="left:44px;bottom:212px;width:46px;height:46px"></div>
-        <div class="fruit lychee" style="left:82px;bottom:224px;width:42px;height:42px"></div>
-        <div class="fruit grape" style="left:112px;bottom:244px;width:40px;height:40px"></div>
-        <div class="fruit lychee" style="left:166px;bottom:242px;width:44px;height:44px"></div>
-        <div class="fruit grape" style="left:198px;bottom:228px;width:46px;height:46px"></div>
-        <div class="fruit lychee" style="left:226px;bottom:212px;width:40px;height:40px"></div>
-        <div class="fruit grape" style="left:136px;bottom:206px;width:42px;height:42px"></div>
-        <div class="fruit lychee" style="left:26px;bottom:46px;width:38px;height:38px"></div>
-        <div class="fruit grape" style="left:224px;bottom:50px;width:40px;height:40px"></div>
-        <div class="fruit lychee" style="left:168px;bottom:36px;width:34px;height:34px"></div>
-        <div class="leaf" style="left:70px;bottom:236px;transform:rotate(-35deg)"></div>
-        <div class="leaf light" style="left:100px;bottom:252px;transform:rotate(20deg)"></div>
-        <div class="leaf" style="left:148px;bottom:262px;transform:rotate(-15deg)"></div>
-        <div class="leaf light" style="left:190px;bottom:252px;transform:rotate(35deg)"></div>
-        <div class="leaf" style="left:214px;bottom:224px;transform:rotate(-25deg)"></div>
-        <div class="leaf" style="left:52px;bottom:196px;transform:rotate(50deg)"></div>
-        <div class="leaf light" style="left:120px;bottom:190px;transform:rotate(-45deg)"></div>
-        <div class="leaf" style="left:40px;bottom:92px;transform:rotate(-30deg)"></div>
-        <div class="leaf" style="left:196px;bottom:86px;transform:rotate(25deg)"></div>
-        <div class="leaf light" style="left:150px;bottom:60px;transform:rotate(-20deg)"></div>
-        <div class="flower" style="left:94px;bottom:232px"></div>
-        <div class="flower" style="left:176px;bottom:222px"></div>
-        <div class="flower" style="left:128px;bottom:214px"></div>
-        <div class="flower" style="left:58px;bottom:180px"></div>
-        <div class="flower" style="left:212px;bottom:160px"></div>
-        <div class="flower" style="left:106px;bottom:96px"></div>
-        <div class="plaque">FOR YOU</div>
-        <div class="candle"><div class="flame"></div></div>
+        <svg viewBox="0 0 440 410" role="img" aria-label="双层奶油生日蛋糕，顶部有一支点燃的蜡烛">
+          <defs>
+            <linearGradient id="cakeCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffdf3"/><stop offset=".55" stop-color="#fbf3e0"/><stop offset="1" stop-color="#f0e2c8"/>
+            </linearGradient>
+            <linearGradient id="cakeTop" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#f7eed9"/>
+            </linearGradient>
+            <linearGradient id="pipeBlue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0f7ff"/><stop offset="1" stop-color="#a9c9e8"/>
+            </linearGradient>
+            <radialGradient id="berryRed" cx=".35" cy=".25" r=".8">
+              <stop offset="0" stop-color="#ff8a7a"/><stop offset=".6" stop-color="#d63f45"/><stop offset="1" stop-color="#a82432"/>
+            </radialGradient>
+            <radialGradient id="orangeG" cx=".35" cy=".25" r=".8">
+              <stop offset="0" stop-color="#ffcf7d"/><stop offset=".65" stop-color="#f08b32"/><stop offset="1" stop-color="#d56a1d"/>
+            </radialGradient>
+            <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ff6f3c"/><stop offset=".55" stop-color="#ffc24f"/><stop offset="1" stop-color="#fff3b0"/>
+            </linearGradient>
+            <linearGradient id="candleStripe" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fffaf2"/><stop offset=".5" stop-color="#ffd9e2"/><stop offset="1" stop-color="#fffaf2"/>
+            </linearGradient>
+            <g id="strawberry">
+              <path d="M0 -13 C11 -13 15 -5 13 4 C11 13 5 20 0 22 C-5 20 -11 13 -13 4 C-15 -5 -11 -13 0 -13 Z" fill="url(#berryRed)" stroke="#a82432" stroke-width=".8"/>
+              <path d="M-11 -11 Q-5 -18 0 -13 Q5 -18 11 -11 Q5 -10 0 -12 Q-5 -10 -11 -11 Z" fill="#4f8a43"/>
+              <path d="M0 -13 L0 -19" stroke="#4f8a43" stroke-width="2"/>
+              <g fill="#ffe4a8"><circle cx="-5" cy="-2" r="1"/><circle cx="4" cy="-4" r="1"/><circle cx="0" cy="5" r="1"/><circle cx="7" cy="6" r="1"/><circle cx="-7" cy="8" r="1"/><circle cx="2" cy="13" r="1"/></g>
+            </g>
+            <g id="mandarin">
+              <circle r="18" fill="url(#orangeG)" stroke="#d56a1d" stroke-width=".8"/>
+              <path d="M-2 -17 Q4 -24 12 -21 Q7 -15 -2 -17 Z" fill="#4f8a43"/>
+              <path d="M0 -18 L2 -22" stroke="#6b4a28" stroke-width="2"/>
+              <path d="M-9 -6 Q-6 -12 -1 -13" stroke="#ffffff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+          </defs>
+
+          <g opacity=".92">
+            <ellipse cx="350" cy="80" rx="32" ry="42" fill="#b9d8f3" stroke="#6f9fc9" stroke-width="1.2"/>
+            <path d="M350 122 l-5 8 h10 z" fill="#6f9fc9"/>
+            <path d="M350 130 Q342 188 300 236" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+            <ellipse cx="298" cy="112" rx="28" ry="37" fill="#ffe39a" stroke="#d8b45c" stroke-width="1.2"/>
+            <path d="M298 149 l-5 7 h10 z" fill="#d8b45c"/>
+            <path d="M298 156 Q296 196 302 234" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+            <ellipse cx="398" cy="132" rx="28" ry="37" fill="#f8c5cf" stroke="#d38e9e" stroke-width="1.2"/>
+            <path d="M398 169 l-5 7 h10 z" fill="#d38e9e"/>
+            <path d="M398 176 Q386 210 306 240" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+            <ellipse cx="341" cy="64" rx="6" ry="10" fill="#ffffff" opacity=".45"/>
+            <ellipse cx="290" cy="99" rx="5" ry="8" fill="#ffffff" opacity=".45"/>
+            <ellipse cx="390" cy="119" rx="5" ry="8" fill="#ffffff" opacity=".45"/>
+          </g>
+
+          <ellipse cx="190" cy="378" rx="152" ry="16" fill="rgba(0,0,0,.26)"/>
+          <ellipse cx="190" cy="364" rx="152" ry="17" fill="#f4eee5" stroke="#d8cfc1" stroke-width="1"/>
+          <ellipse cx="190" cy="360" rx="140" ry="12" fill="#fffaf2"/>
+
+          <path d="M58 262 Q58 248 74 246 L306 246 Q322 248 322 262 L322 330 Q322 344 306 346 L74 346 Q58 344 58 330 Z" fill="url(#cakeCream)" stroke="#e7d9c0" stroke-width="1"/>
+          <ellipse cx="190" cy="250" rx="132" ry="22" fill="url(#cakeTop)"/>
+          <path class="wave" d="M58 292 C72 280 88 280 102 292 C116 304 132 304 146 292 C160 280 176 280 190 292 C204 304 220 304 234 292 C248 280 264 280 278 292 C292 304 308 304 322 292 L322 306 C308 318 292 318 278 306 C264 294 248 294 234 306 C220 318 204 318 190 306 C176 294 160 294 146 306 C132 318 116 318 102 306 C88 294 72 294 58 306 Z"/>
+          <path class="wave blue" d="M58 318 C74 308 90 308 106 318 C122 328 138 328 154 318 C170 308 186 308 202 318 C218 328 234 328 250 318 C266 308 282 308 298 318 C306 323 314 325 322 324 L322 334 C306 342 290 340 274 332 C258 324 242 324 226 332 C210 340 194 340 178 332 C162 324 146 324 130 332 C114 340 98 340 82 332 C72 328 64 324 58 324 Z"/>
+
+          <path d="M104 168 Q104 156 118 154 L262 154 Q276 156 276 168 L276 234 Q276 246 262 248 L118 248 Q104 246 104 234 Z" fill="url(#cakeCream)" stroke="#e7d9c0" stroke-width="1"/>
+          <ellipse cx="190" cy="158" rx="86" ry="17" fill="url(#cakeTop)"/>
+          <path class="wave" d="M104 202 C118 190 132 190 146 202 C160 214 174 214 188 202 C202 190 216 190 230 202 C244 214 258 214 276 202 L276 214 C258 226 244 226 230 214 C216 202 202 202 188 214 C174 226 160 226 146 214 C132 202 118 202 104 214 Z"/>
+
+          <g class="piping"></g>
+          <g id="sprinkles"></g>
+
+          <use href="#strawberry" transform="translate(150,138) scale(1.05)"/>
+          <use href="#strawberry" transform="translate(232,140)"/>
+          <use href="#mandarin" transform="translate(112,226)"/>
+          <use href="#mandarin" transform="translate(268,226)"/>
+
+          <rect x="184" y="96" width="12" height="44" rx="3" fill="url(#candleStripe)" stroke="#e6b9c6" stroke-width=".8"/>
+          <path d="M190 96 L190 90" stroke="#5a4638" stroke-width="2"/>
+          <g transform="translate(190,90)">
+            <g class="flame">
+              <path d="M0 -20 C8 -12 10 -4 6 2 C4 6 -4 6 -6 2 C-10 -4 -8 -12 0 -20 Z" fill="url(#flameG)"/>
+              <path d="M0 -10 C3 -6 3 -2 1 1 C-1 3 -3 1 -3 -1 C-3 -4 -1 -7 0 -10 Z" fill="#fff3b0" opacity=".9"/>
+            </g>
+          </g>
+          <path class="smoke" d="M190 86 q-7 -9 1 -17 q8 -8 1 -16" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
       </div>
       <div class="blow-meter" aria-hidden="true"><i id="blowFill"></i></div>
       <div class="wish-card" id="wishCard">愿望我替你收好了</div>
@@ -716,7 +745,43 @@ $("replay").addEventListener("click", () => {
 });
 window.addEventListener("resize", resize);
 
+/* ---------- 蛋糕裱花与糖珠 ---------- */
+function svgEl(name, attrs) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+function buildCakeDecor() {
+  const piping = document.querySelector(".piping");
+  const rows = [
+    { y: 344, x1: 66, x2: 316, step: 16, r: 10 },
+    { y: 248, x1: 66, x2: 316, step: 16, r: 10 },
+    { y: 246, x1: 110, x2: 274, step: 15, r: 9 },
+    { y: 158, x1: 110, x2: 274, step: 15, r: 9 }
+  ];
+  for (const row of rows) {
+    for (let x = row.x1; x <= row.x2 + 1; x += row.step) {
+      piping.appendChild(svgEl("circle", { cx: x, cy: row.y, r: row.r }));
+    }
+  }
+  const colors = ["#ff8fae", "#ffd76e", "#7ec8e8", "#9ad17a", "#b79ae8"];
+  const spots = [
+    [72, 232], [96, 214], [126, 230], [164, 222], [204, 228], [238, 218], [268, 234],
+    [86, 172], [122, 164], [160, 176], [216, 170], [252, 164],
+    [80, 300], [108, 312], [146, 296], [178, 310], [214, 298], [250, 312], [292, 300],
+    [92, 332], [164, 336], [236, 332]
+  ];
+  const box = $("sprinkles");
+  spots.forEach(([x, y], i) => {
+    box.appendChild(svgEl("line", {
+      x1: x, y1: y, x2: x + (i % 2 ? 4 : -4), y2: y + 3,
+      stroke: colors[i % colors.length], class: "sprinkle"
+    }));
+  });
+}
+
 buildKeys();
+buildCakeDecor();
 resize();
 requestAnimationFrame(drawStars);
 </script>
