@@ -88,8 +88,6 @@ h1,h2,p{margin:0}
 .envelope.open .env-flap{transform:rotateX(180deg);opacity:.35}
 .envelope.open .env-letter{transform:translateY(-62%) scale(1.04)}
 .envelope.open .seal{opacity:0;transition:opacity .3s}
-.env-letter .caret{display:inline-block;width:1px;height:1em;margin-left:2px;vertical-align:-2px;background:#b08096;animation:blink .7s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
 
 /* 幕二：紫色水晶三角钢琴 —— 琴身与键盘一体成型 */
 .piano-wrap{position:relative;width:min(94vw,780px)}
@@ -185,7 +183,7 @@ h1,h2,p{margin:0}
     <h1 class="hero-title">致我最爱的人</h1>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="打开这封信">
       <div class="env-back"></div>
-      <div class="env-letter"><span class="dear" data-text="Dear Nancy"></span><strong data-text="生日快乐"></strong><small data-text="OPEN FOR YOU"></small></div>
+      <div class="env-letter"><span class="dear">Dear Nancy</span><strong>生日快乐</strong><small>OPEN FOR YOU</small></div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="seal">LOVE</div>
@@ -887,7 +885,7 @@ async function typeLetter() {
     body.appendChild(p);
     for (const ch of line.text) {
       p.textContent += ch;
-      if (!skipTyped) await sleep(skipTyped ? 0 : 46);
+      if (!skipTyped) { sfxType(); await sleep(46); }
     }
     if (!skipTyped) await sleep(150);
   }
@@ -932,17 +930,7 @@ function openEnvelope() {
   ensureAudio();
   if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   $("s0hint").textContent = "今晚，只想让你开心";
-  let step = 0;
-  document.querySelectorAll(".env-letter [data-text]").forEach((node) => {
-    const text = node.dataset.text;
-    for (let i = 0; i < text.length; i++) {
-      setTimeout(() => {
-        node.textContent += text[i];
-        sfxType();
-      }, 320 + step++ * 62);
-    }
-  });
-  setTimeout(() => { $("toPiano").hidden = false; }, 1950);
+  setTimeout(() => { $("toPiano").hidden = false; }, 750);
 }
 function showFinale() {
   const title = $("finalTitle");
