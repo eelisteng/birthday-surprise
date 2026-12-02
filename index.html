@@ -113,22 +113,40 @@ h1,h2,p{margin:0}
 .black.active{background:linear-gradient(180deg,#ff9ec4,#b83e73);transform:translateY(2px)}
 .controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 
-/* 幕三：蛋糕 */
+/* 幕三：蛋糕 —— 参考图：白色奶油、青提荔枝、绿叶与金色小牌 */
 .cake-stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
-.cake{position:relative;width:300px;height:250px;transform:rotateX(6deg);transform-style:preserve-3d}
-.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:322px;height:32px;border-radius:50%;background:linear-gradient(#fff8fd,#cfc3df);box-shadow:0 18px 36px rgba(0,0,0,.4)}
-.tier{position:absolute;left:50%;transform:translateX(-50%)}
-.tier .top{position:absolute;left:0;top:-16px;width:100%;height:32px;border-radius:50%;background:var(--cream);box-shadow:inset 0 5px 10px rgba(255,255,255,.55)}
-.tier .body{width:100%;height:var(--h);border-radius:0 0 50% 50%/0 0 15% 15%;background:var(--cake);box-shadow:inset 0 -14px 18px rgba(80,20,50,.18)}
-.tier1{bottom:30px;width:270px;--h:78px;--cake:linear-gradient(180deg,#ffc2d8,#f58fb6);--cream:#fff2f7}
-.tier2{bottom:104px;width:210px;--h:62px;--cake:linear-gradient(180deg,#ffd9a8,#ffb877);--cream:#fff6e6}
-.tier3{bottom:162px;width:150px;--h:48px;--cake:linear-gradient(180deg,#f8b6d6,#e877ac);--cream:#fff0f7}
-.berry{position:absolute;z-index:3;width:14px;height:14px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 32% 28%,#ff8f9f,#c62f52);box-shadow:0 2px 5px rgba(0,0,0,.25)}
-.berry::before{content:"";position:absolute;left:4px;top:-4px;width:8px;height:5px;border-radius:50% 50% 0 0;background:#67b56b}
-.candle{position:absolute;bottom:206px;width:8px;height:34px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff0f7 0 5px,#ff8fbb 5px 10px);box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.flame{position:absolute;left:50%;top:-19px;width:12px;height:19px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(circle at 50% 68%,#fff6b0,#ffb43c 55%,#ff6f61);box-shadow:0 0 18px 5px rgba(255,170,70,.55);animation:flicker .16s ease-in-out infinite alternate}
-@keyframes flicker{from{transform:translateX(-50%) scale(.9,.94) rotate(-3deg)}to{transform:translateX(-50%) scale(1.06,1.08) rotate(3deg)}}
-.cake.blown .flame{opacity:0;transform:translateX(-50%) scale(0);transition:opacity .35s ease,transform .35s ease;animation:none}
+.cake{position:relative;width:300px;height:300px;transform:rotateX(4deg);transform-style:preserve-3d}
+.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:322px;height:30px;border-radius:50%;background:linear-gradient(#fffdf8,#d8d2c8);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+.pipe{position:absolute;z-index:2;left:13px;bottom:14px;width:274px;height:34px;border-radius:50%;background:linear-gradient(180deg,#bcd3a3,#7d9e62);box-shadow:inset 0 -4px 8px rgba(50,80,30,.25),0 3px 8px rgba(0,0,0,.2)}
+.pipe::after{content:"";position:absolute;inset:5px 6px 3px;border-radius:50%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,transparent 2px 9px)}
+.cake-body{
+  position:absolute;z-index:1;left:18px;bottom:24px;width:264px;height:158px;
+  border-radius:8px 8px 46% 46%/8px 8px 17% 17%;
+  background:
+    radial-gradient(circle at 22% 28%,rgba(255,255,255,.85) 0 14px,transparent 15px),
+    radial-gradient(circle at 68% 22%,rgba(255,255,255,.7) 0 12px,transparent 13px),
+    radial-gradient(circle at 44% 62%,rgba(255,255,255,.7) 0 16px,transparent 17px),
+    linear-gradient(180deg,#fffefa 0%,#f7f5ee 58%,#eae7dc 100%);
+  box-shadow:inset 0 -18px 26px rgba(70,60,40,.08),0 10px 22px rgba(0,0,0,.18);
+}
+.cake-top{position:absolute;z-index:1;left:18px;bottom:172px;width:264px;height:54px;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#fffefb 0%,#f5f2e8 62%,#e6e2d5 100%);box-shadow:inset 0 -8px 14px rgba(70,60,40,.1)}
+.fruit{position:absolute;z-index:4;border-radius:50%;box-shadow:inset -5px -7px 11px rgba(50,80,25,.25),inset 4px 5px 9px rgba(255,255,255,.65),0 4px 9px rgba(0,0,0,.2)}
+.grape{background:radial-gradient(circle at 32% 26%,#e6f5b8 0%,#b4d873 42%,#7faa48 78%,#5f8434 100%)}
+.lychee{background:radial-gradient(circle at 32% 26%,#ffffff 0%,#f6f3e9 55%,#dcd7c6 100%)}
+.leaf{position:absolute;z-index:5;width:28px;height:11px;border-radius:100% 0 100% 0;background:linear-gradient(90deg,#6f9a55,#365c31);transform-origin:left center;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.leaf.light{background:linear-gradient(90deg,#a9c88a,#5d8a4c)}
+.flower{position:absolute;z-index:6;width:9px;height:9px;border-radius:50%;background:#fffdf0;box-shadow:0 0 0 2px rgba(255,255,255,.45),0 1px 3px rgba(0,0,0,.15)}
+.flower::before,.flower::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#f3e9b8}
+.flower::before{left:2px;top:2px}
+.flower::after{left:-2px;top:3px}
+.plaque{position:absolute;z-index:7;left:96px;bottom:104px;transform:rotate(-4deg);padding:5px 12px;border:1px solid #b98935;border-radius:3px;background:linear-gradient(135deg,#ffefb6,#dfb25e 60%,#c99842);color:#6d4a1a;font-size:10px;letter-spacing:.2em;font-weight:600;box-shadow:0 3px 9px rgba(0,0,0,.3)}
+.candle{position:absolute;z-index:8;left:50%;bottom:236px;width:10px;height:42px;transform:translateX(-50%);border-radius:4px;background:repeating-linear-gradient(45deg,#fffdf6 0 6px,#ead9c4 6px 12px);box-shadow:0 3px 7px rgba(0,0,0,.3)}
+.candle::before{content:"";position:absolute;left:50%;top:-5px;transform:translateX(-50%);width:2px;height:6px;background:#4a3b33}
+.flame{position:absolute;left:50%;top:-23px;width:13px;height:20px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(circle at 50% 68%,#fffbd0,#ffc24f 50%,#ff7a45);box-shadow:0 0 20px 6px rgba(255,180,80,.6);animation:flicker .17s ease-in-out infinite alternate}
+@keyframes flicker{from{transform:translateX(-50%) scale(.9,.94) rotate(-3deg)}to{transform:translateX(-50%) scale(1.07,1.09) rotate(3deg)}}
+.cake.blown .flame{opacity:0;transform:translateX(-50%) scale(0);transition:opacity .3s ease,transform .3s ease;animation:none}
+.cake.blown .candle::after{content:"";position:absolute;left:50%;top:-26px;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.6);animation:smoke 1.8s ease-out forwards}
+@keyframes smoke{0%{opacity:.75;transform:translate(-50%,0) scale(.5)}100%{opacity:0;transform:translate(-50%,-46px) scale(3)}}
 .blow-meter{width:min(280px,70vw);height:8px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;border:1px solid var(--line)}
 .blow-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .1s linear}
 .wish-card{
@@ -177,7 +195,7 @@ h1,h2,p{margin:0}
 .signature{font-size:13px;letter-spacing:.24em;color:var(--muted)}
 #soundToggle{position:fixed;right:16px;top:16px;z-index:70;font-size:12px;padding:8px 14px}
 @media (max-width:520px){
-  .cake{transform:scale(.86) rotateX(6deg);margin:-18px 0}
+  .cake{transform:scale(.86) rotateX(4deg);margin:-18px 0}
   .paper{max-height:58vh}
   .controls .btn{padding:11px 18px}
 }
@@ -225,24 +243,49 @@ h1,h2,p{margin:0}
   <section class="scene" id="s2" aria-label="蛋糕">
     <div class="scene-head">
       <h2>许个愿吧</h2>
-      <p id="micHint">正在准备麦克风…</p>
+      <p id="micHint">点「吹灭蜡烛」，也可以对着麦克风吹气</p>
     </div>
     <div class="cake-stage">
       <div class="cake" id="cake">
         <div class="plate"></div>
-        <div class="tier tier1"><div class="top"></div><div class="body"></div></div>
-        <div class="tier tier2"><div class="top"></div><div class="body"></div></div>
-        <div class="tier tier3"><div class="top"></div><div class="body"></div></div>
-        <div class="berry" style="left:50px;bottom:118px"></div>
-        <div class="berry" style="left:138px;bottom:118px"></div>
-        <div class="berry" style="left:226px;bottom:118px"></div>
-        <div class="berry" style="left:78px;bottom:176px"></div>
-        <div class="berry" style="left:210px;bottom:176px"></div>
+        <div class="pipe"></div>
+        <div class="cake-body"></div>
+        <div class="cake-top"></div>
+        <div class="fruit lychee" style="left:60px;bottom:246px;width:36px;height:36px"></div>
+        <div class="fruit grape" style="left:176px;bottom:258px;width:34px;height:34px"></div>
+        <div class="fruit grape" style="left:44px;bottom:212px;width:46px;height:46px"></div>
+        <div class="fruit lychee" style="left:82px;bottom:224px;width:42px;height:42px"></div>
+        <div class="fruit grape" style="left:112px;bottom:244px;width:40px;height:40px"></div>
+        <div class="fruit lychee" style="left:166px;bottom:242px;width:44px;height:44px"></div>
+        <div class="fruit grape" style="left:198px;bottom:228px;width:46px;height:46px"></div>
+        <div class="fruit lychee" style="left:226px;bottom:212px;width:40px;height:40px"></div>
+        <div class="fruit grape" style="left:136px;bottom:206px;width:42px;height:42px"></div>
+        <div class="fruit lychee" style="left:26px;bottom:46px;width:38px;height:38px"></div>
+        <div class="fruit grape" style="left:224px;bottom:50px;width:40px;height:40px"></div>
+        <div class="fruit lychee" style="left:168px;bottom:36px;width:34px;height:34px"></div>
+        <div class="leaf" style="left:70px;bottom:236px;transform:rotate(-35deg)"></div>
+        <div class="leaf light" style="left:100px;bottom:252px;transform:rotate(20deg)"></div>
+        <div class="leaf" style="left:148px;bottom:262px;transform:rotate(-15deg)"></div>
+        <div class="leaf light" style="left:190px;bottom:252px;transform:rotate(35deg)"></div>
+        <div class="leaf" style="left:214px;bottom:224px;transform:rotate(-25deg)"></div>
+        <div class="leaf" style="left:52px;bottom:196px;transform:rotate(50deg)"></div>
+        <div class="leaf light" style="left:120px;bottom:190px;transform:rotate(-45deg)"></div>
+        <div class="leaf" style="left:40px;bottom:92px;transform:rotate(-30deg)"></div>
+        <div class="leaf" style="left:196px;bottom:86px;transform:rotate(25deg)"></div>
+        <div class="leaf light" style="left:150px;bottom:60px;transform:rotate(-20deg)"></div>
+        <div class="flower" style="left:94px;bottom:232px"></div>
+        <div class="flower" style="left:176px;bottom:222px"></div>
+        <div class="flower" style="left:128px;bottom:214px"></div>
+        <div class="flower" style="left:58px;bottom:180px"></div>
+        <div class="flower" style="left:212px;bottom:160px"></div>
+        <div class="flower" style="left:106px;bottom:96px"></div>
+        <div class="plaque">FOR YOU</div>
+        <div class="candle"><div class="flame"></div></div>
       </div>
       <div class="blow-meter" aria-hidden="true"><i id="blowFill"></i></div>
       <div class="wish-card" id="wishCard">愿望我替你收好了</div>
       <div class="controls">
-        <button class="btn" id="blowBtn" type="button">没麦克风？点这里吹灭</button>
+        <button class="btn primary" id="blowBtn" type="button">吹灭蜡烛</button>
         <button class="btn primary" id="toLetter" type="button" hidden>拆开祝福 →</button>
       </div>
     </div>
@@ -535,7 +578,7 @@ async function enableMic() {
     analyser.fftSize = 1024;
     src.connect(analyser);
     micData = new Uint8Array(analyser.fftSize);
-    $("micHint").textContent = "对着麦克风吹气，把蜡烛吹灭吧";
+    $("micHint").textContent = "点「吹灭蜡烛」，或对着麦克风吹气";
     trackBlow();
   } catch (err) {
     $("micHint").textContent = "麦克风没授权也没关系，点下方按钮就能吹灭";
