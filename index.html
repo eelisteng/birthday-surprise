@@ -88,6 +88,8 @@ h1,h2,p{margin:0}
 .envelope.open .env-flap{transform:rotateX(180deg);opacity:.35}
 .envelope.open .env-letter{transform:translateY(-62%) scale(1.04)}
 .envelope.open .seal{opacity:0;transition:opacity .3s}
+.env-letter .caret{display:inline-block;width:1px;height:1em;margin-left:2px;vertical-align:-2px;background:#b08096;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
 /* 幕二：紫色水晶三角钢琴 —— 琴身与键盘一体成型 */
 .piano-wrap{position:relative;width:min(94vw,780px)}
@@ -183,7 +185,7 @@ h1,h2,p{margin:0}
     <h1 class="hero-title">致我最爱的人</h1>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="打开这封信">
       <div class="env-back"></div>
-      <div class="env-letter"><span class="dear">Dear Nancy</span><strong>生日快乐</strong><small>OPEN FOR YOU</small></div>
+      <div class="env-letter"><span class="dear" data-text="Dear Nancy"></span><strong data-text="生日快乐"></strong><small data-text="OPEN FOR YOU"></small></div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="seal">LOVE</div>
@@ -344,6 +346,13 @@ h1,h2,p{margin:0}
           <ellipse cx="190" cy="250" rx="132" ry="22" fill="url(#cakeTop)"/>
           <path class="wave" d="M58 292 C72 280 88 280 102 292 C116 304 132 304 146 292 C160 280 176 280 190 292 C204 304 220 304 234 292 C248 280 264 280 278 292 C292 304 308 304 322 292 L322 306 C308 318 292 318 278 306 C264 294 248 294 234 306 C220 318 204 318 190 306 C176 294 160 294 146 306 C132 318 116 318 102 306 C88 294 72 294 58 306 Z"/>
           <path class="wave blue" d="M58 318 C74 308 90 308 106 318 C122 328 138 328 154 318 C170 308 186 308 202 318 C218 328 234 328 250 318 C266 308 282 308 298 318 C306 323 314 325 322 324 L322 334 C306 342 290 340 274 332 C258 324 242 324 226 332 C210 340 194 340 178 332 C162 324 146 324 130 332 C114 340 98 340 82 332 C72 328 64 324 58 324 Z"/>
+
+          <g class="cake-engraving" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+            <text x="190" y="283.4" font-size="15.5" font-weight="600" letter-spacing="1.6" fill="#ffffff" opacity=".7">Nancy</text>
+            <text x="190" y="282" font-size="15.5" font-weight="600" letter-spacing="1.6" fill="#8c4a5e">Nancy</text>
+            <text x="190" y="293" font-size="9" letter-spacing=".9" fill="#ffffff" opacity=".7">Happy Birthday!</text>
+            <text x="190" y="291.8" font-size="9" letter-spacing=".9" fill="#a46576">Happy Birthday!</text>
+          </g>
 
           <path d="M104 168 Q104 156 118 154 L262 154 Q276 156 276 168 L276 234 Q276 246 262 248 L118 248 Q104 246 104 234 Z" fill="url(#cakeCream)" stroke="#e7d9c0" stroke-width="1"/>
           <ellipse cx="190" cy="158" rx="86" ry="17" fill="url(#cakeTop)"/>
@@ -606,6 +615,27 @@ function sfxPopper() {
   g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
   src.connect(hp); hp.connect(g); g.connect(sfxBus);
   src.start(t + 0.02); src.stop(t + 0.55);
+}
+// 打字机：短促的机械“嗒”声
+function sfxType() {
+  if (muted || !sfxBusReady()) return;
+  const t = audioCtx.currentTime;
+  const src = audioCtx.createBufferSource();
+  src.buffer = noiseBufferLong;
+  const bp = audioCtx.createBiquadFilter();
+  bp.type = "bandpass"; bp.frequency.value = 2100; bp.Q.value = 2.4;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.32, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
+  src.connect(bp); bp.connect(g); g.connect(sfxBus);
+  src.start(t); src.stop(t + 0.03);
+  const thock = audioCtx.createOscillator();
+  thock.type = "square"; thock.frequency.value = 165;
+  const tg = audioCtx.createGain();
+  tg.gain.setValueAtTime(0.1, t);
+  tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+  thock.connect(tg); tg.connect(sfxBus);
+  thock.start(t); thock.stop(t + 0.022);
 }
 // 烟花：低频轰鸣 + 爆裂噪声 + 零星噼啪余响
 function sfxFirework() {
@@ -902,7 +932,17 @@ function openEnvelope() {
   ensureAudio();
   if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
   $("s0hint").textContent = "今晚，只想让你开心";
-  setTimeout(() => { $("toPiano").hidden = false; }, 750);
+  let step = 0;
+  document.querySelectorAll(".env-letter [data-text]").forEach((node) => {
+    const text = node.dataset.text;
+    for (let i = 0; i < text.length; i++) {
+      setTimeout(() => {
+        node.textContent += text[i];
+        sfxType();
+      }, 320 + step++ * 62);
+    }
+  });
+  setTimeout(() => { $("toPiano").hidden = false; }, 1950);
 }
 function showFinale() {
   const title = $("finalTitle");
