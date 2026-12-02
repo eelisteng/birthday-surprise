@@ -467,6 +467,7 @@ const parts = [];
 let fxRunning = false;
 function runFX() { if (!fxRunning) { fxRunning = true; requestAnimationFrame(tickFX); } }
 function explode(x, y, color) {
+  sfxFirework();
   for (let i = 0; i < 62; i++) {
     const a = (Math.PI * 2 * i) / 62 + (Math.random() - 0.5) * 0.18;
     const s = 1.8 + Math.random() * 4.1;
@@ -484,6 +485,7 @@ function firework() {
 }
 function confetti(n = 110) {
   if (reduceMotion) return;
+  sfxPopper();
   for (let i = 0; i < n; i++) {
     parts.push({ type: "confetti", x: Math.random() * W, y: -20 - Math.random() * H * 0.5,
       vx: (Math.random() - 0.5) * 2.2, vy: 1 + Math.random() * 2.4,
@@ -521,7 +523,7 @@ function tickFX() {
 }
 
 /* ---------- Web Audio 钢琴 ---------- */
-let audioCtx = null, master = null, muted = false;
+let audioCtx = null, master = null, sfxBus = null, noiseBufferLong = null, muted = false;
 const NOTE_IDX = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 };
 function freq(note) {
   const m = /^([A-G]#?)(\d)$/.exec(note);
@@ -546,6 +548,101 @@ function ensureAudio() {
   feedback.connect(delay);
   delay.connect(wet);
   wet.connect(audioCtx.destination);
+  // 音效专用总线：不经过音乐回声，保持 clearsound
+  sfxBus = audioCtx.createGain();
+  sfxBus.gain.value = muted ? 0 : 0.75;
+  sfxBus.connect(audioCtx.destination);
+  // 1 秒白噪声，供吹气/礼花/烟花复用
+  const nlen = Math.floor(audioCtx.sampleRate * 1);
+  noiseBufferLong = audioCtx.createBuffer(1, nlen, audioCtx.sampleRate);
+  const nd = noiseBufferLong.getChannelData(0);
+  for (let i = 0; i < nlen; i++) nd[i] = Math.random() * 2 - 1;
+}
+
+/* ---------- 音效：吹蜡烛 / 礼花炮 / 烟花 ---------- */
+function sfxBusReady() {
+  if (!audioCtx) { ensureAudio(); }
+  if (!audioCtx || !sfxBus) return false;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  return true;
+}
+// 吹蜡烛：带通噪声由高到低扫，模拟一口气“呼——”
+function sfxBlow() {
+  if (muted || !sfxBusReady()) return;
+  const t = audioCtx.currentTime;
+  const src = audioCtx.createBufferSource();
+  src.buffer = noiseBufferLong;
+  const bp = audioCtx.createBiquadFilter();
+  bp.type = "bandpass"; bp.Q.value = 0.7;
+  bp.frequency.setValueAtTime(1500, t);
+  bp.frequency.exponentialRampToValueAtTime(320, t + 0.45);
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.85, t + 0.06);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
+  src.connect(bp); bp.connect(g); g.connect(sfxBus);
+  src.start(t); src.stop(t + 0.65);
+}
+// 礼花炮：短促“砰”+ 彩纸喷射的嘶嘶声
+function sfxPopper() {
+  if (muted || !sfxBusReady()) return;
+  const t = audioCtx.currentTime;
+  const bang = audioCtx.createOscillator();
+  bang.type = "triangle";
+  bang.frequency.setValueAtTime(190, t);
+  bang.frequency.exponentialRampToValueAtTime(58, t + 0.09);
+  const bg = audioCtx.createGain();
+  bg.gain.setValueAtTime(0.7, t);
+  bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+  bang.connect(bg); bg.connect(sfxBus);
+  bang.start(t); bang.stop(t + 0.14);
+  const src = audioCtx.createBufferSource();
+  src.buffer = noiseBufferLong;
+  const hp = audioCtx.createBiquadFilter();
+  hp.type = "highpass"; hp.frequency.value = 2400;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.0001, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.5, t + 0.06);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+  src.connect(hp); hp.connect(g); g.connect(sfxBus);
+  src.start(t + 0.02); src.stop(t + 0.55);
+}
+// 烟花：低频轰鸣 + 爆裂噪声 + 零星噼啪余响
+function sfxFirework() {
+  if (muted || !sfxBusReady()) return;
+  const t = audioCtx.currentTime;
+  const boom = audioCtx.createOscillator();
+  boom.type = "sine";
+  boom.frequency.setValueAtTime(150, t);
+  boom.frequency.exponentialRampToValueAtTime(42, t + 0.2);
+  const bg = audioCtx.createGain();
+  bg.gain.setValueAtTime(0.75, t);
+  bg.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+  boom.connect(bg); bg.connect(sfxBus);
+  boom.start(t); boom.stop(t + 0.34);
+  const src = audioCtx.createBufferSource();
+  src.buffer = noiseBufferLong;
+  const lp = audioCtx.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.setValueAtTime(3200, t);
+  lp.frequency.exponentialRampToValueAtTime(540, t + 0.3);
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.45, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+  src.connect(lp); lp.connect(g); g.connect(sfxBus);
+  src.start(t); src.stop(t + 0.4);
+  for (let i = 0; i < 5; i++) {
+    const st = t + 0.14 + Math.random() * 0.36;
+    const s = audioCtx.createBufferSource();
+    s.buffer = noiseBufferLong;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = "highpass"; hp.frequency.value = 4200;
+    const cg = audioCtx.createGain();
+    cg.gain.setValueAtTime(0.16, st);
+    cg.gain.exponentialRampToValueAtTime(0.0001, st + 0.035);
+    s.connect(hp); hp.connect(cg); cg.connect(sfxBus);
+    s.start(st); s.stop(st + 0.05);
+  }
 }
 let noiseBuffer = null;
 function getNoiseBuffer() {
@@ -732,6 +829,7 @@ function trackBlow() {
 function blowOut() {
   if (blown) return;
   blown = true;
+  sfxBlow();
   cancelAnimationFrame(micRAF);
   if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
   $("cake").classList.add("blown");
@@ -839,6 +937,7 @@ $("togglePlay").addEventListener("click", () => {
 $("soundToggle").addEventListener("click", () => {
   muted = !muted;
   if (master) master.gain.setTargetAtTime(muted ? 0 : 0.5, audioCtx.currentTime, 0.05);
+  if (sfxBus) sfxBus.gain.setTargetAtTime(muted ? 0 : 0.75, audioCtx.currentTime, 0.05);
   $("soundToggle").textContent = "声音：" + (muted ? "关" : "开");
 });
 $("replay").addEventListener("click", () => {
