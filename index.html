@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1026">
-<meta name="description" content="一封写给她的生日信">
-<title>生日快乐 · 致我最爱的人</title>
+<meta name="description" content="一封写给 Nancy 的生日信">
+<meta property="og:title" content="生日快乐 · 致我最爱的人">
+<meta property="og:description" content="一首钢琴、一支蜡烛、一封信">
+<meta property="og:type" content="website">
+<title>生日快乐 · 致 Nancy</title>
 <style>
 :root{
   --night:#0b1026;
@@ -48,6 +51,9 @@ h1,h2,p{margin:0}
 .scene-head h2{font-size:clamp(24px,5vw,36px);font-weight:500;letter-spacing:.08em}
 .scene-head p{margin-top:8px;font-size:14px;color:var(--muted)}
 .hint{font-size:13px;color:var(--muted);text-align:center;line-height:1.8;max-width:34em}
+.link-btn{appearance:none;background:none;border:0;color:var(--gold);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px;margin-top:-8px}
+.link-btn[hidden]{display:none}
+.scene h1:focus,.scene h2:focus{outline:none}
 .btn{
   appearance:none;font:inherit;font-size:14px;
   padding:12px 24px;border-radius:999px;
@@ -73,6 +79,7 @@ h1,h2,p{margin:0}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   transition:transform .85s cubic-bezier(.2,.85,.2,1);
 }
+.env-letter .dear{font-size:13px;letter-spacing:.14em;color:#b08096}
 .env-letter strong{font-size:20px;font-weight:500;letter-spacing:.12em}
 .env-letter small{font-size:11px;letter-spacing:.22em;color:#b08096}
 .env-front{position:absolute;inset:0;z-index:3;border-radius:14px;clip-path:polygon(0 100%,50% 44%,100% 100%);background:linear-gradient(150deg,#ffcade,#ff98bb)}
@@ -127,8 +134,6 @@ h1,h2,p{margin:0}
 .smoke{opacity:0;transform-box:fill-box;transform-origin:center bottom}
 .cake.blown .smoke{animation:smokeUp 1.8s ease-out forwards}
 @keyframes smokeUp{0%{opacity:.65;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-42px) scale(2.4)}}
-.blow-meter{width:min(280px,70vw);height:8px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;border:1px solid var(--line)}
-.blow-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .1s linear}
 .wish-card{
   margin-top:4px;padding:14px 22px;border-radius:14px;text-align:center;
   background:rgba(255,255,255,.1);border:1px solid var(--line);
@@ -195,7 +200,7 @@ h1,h2,p{margin:0}
     <h1 class="hero-title">致我最爱的人</h1>
     <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="打开这封信">
       <div class="env-back"></div>
-      <div class="env-letter"><strong>生日快乐</strong><small>OPEN FOR YOU</small></div>
+      <div class="env-letter"><span class="dear">Dear Nancy</span><strong>生日快乐</strong><small>OPEN FOR YOU</small></div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="seal">LOVE</div>
@@ -223,7 +228,8 @@ h1,h2,p{margin:0}
   <section class="scene" id="s2" aria-label="蛋糕">
     <div class="scene-head">
       <h2>许个愿吧</h2>
-      <p id="micHint">点「吹灭蜡烛」，也可以对着麦克风吹气</p>
+      <p id="micHint">点「吹灭蜡烛」就好，也可以开启麦克风吹气</p>
+      <button class="link-btn" id="micBtn" type="button">用麦克风吹气</button>
     </div>
     <div class="cake-stage">
       <div class="cake" id="cake">
@@ -311,7 +317,6 @@ h1,h2,p{margin:0}
           <path class="smoke" d="M190 86 q-7 -9 1 -17 q8 -8 1 -16" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
         </svg>
       </div>
-      <div class="blow-meter" aria-hidden="true"><i id="blowFill"></i></div>
       <div class="wish-card" id="wishCard">愿望我替你收好了</div>
       <div class="controls">
         <button class="btn primary" id="blowBtn" type="button">吹灭蜡烛</button>
@@ -323,7 +328,7 @@ h1,h2,p{margin:0}
   <section class="scene" id="s3" aria-label="祝福">
     <article class="paper">
       <h2>致我最爱的你</h2>
-      <div id="letterBody" aria-live="polite"></div>
+      <div id="letterBody"></div>
       <div class="photo-area">
         <label class="upload-btn">添加我们的照片<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
         <p class="tip">照片只在你的设备里显示，不会上传</p>
@@ -352,9 +357,9 @@ h1,h2,p{margin:0}
 
 /* ====== 个性化配置：把这里改成你们自己的内容 ====== */
 const CONFIG = {
-  herName: "宝贝",
+  herName: "Nancy",
   letterLines: [
-    { text: "亲爱的宝贝：", cls: "greeting" },
+    { text: "亲爱的Nancy：", cls: "greeting" },
     { text: "今天是你生日，我想先说一句——谢谢你。", cls: "" },
     { text: "谢谢你把平凡的日子，过成有光的样子；", cls: "" },
     { text: "谢谢我在偶尔笨拙的时候，你依然选择相信我。", cls: "" },
@@ -374,6 +379,7 @@ const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const PAL = ["#ff7eb3", "#ffd76e", "#7ef0d0", "#8ab6ff", "#c79bff", "#ffffff"];
+const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 /* ---------- 星空背景 ---------- */
 const bg = $("bgCanvas"), bgCtx = bg.getContext("2d");
@@ -419,6 +425,7 @@ function explode(x, y, color) {
   }
 }
 function firework() {
+  if (reduceMotion) return;
   const tx = W * (0.18 + Math.random() * 0.64);
   const ty = H * (0.14 + Math.random() * 0.34);
   parts.push({ type: "rocket", sx: tx + (Math.random() - 0.5) * 100, sy: H + 10,
@@ -426,6 +433,7 @@ function firework() {
   runFX();
 }
 function confetti(n = 110) {
+  if (reduceMotion) return;
   for (let i = 0; i < n; i++) {
     parts.push({ type: "confetti", x: Math.random() * W, y: -20 - Math.random() * H * 0.5,
       vx: (Math.random() - 0.5) * 2.2, vy: 1 + Math.random() * 2.4,
@@ -503,6 +511,7 @@ const MELODY = [
 ];
 let playing = false, loopToken = 0;
 function playMelodyOnce() {
+  if (!audioCtx) return 0;
   let t = audioCtx.currentTime + 0.08;
   for (const [note, beat] of MELODY) {
     const dur = beat * 0.52;
@@ -519,7 +528,7 @@ async function melodyLoop(token) {
     await sleep(ms + 1100);
   }
 }
-function startLoop() { playing = true; const token = ++loopToken; melodyLoop(token); }
+function startLoop() { if (!audioCtx) return; playing = true; const token = ++loopToken; melodyLoop(token); }
 function stopLoop() { playing = false; loopToken++; }
 
 /* ---------- 可弹奏琴键 ---------- */
@@ -593,7 +602,7 @@ document.addEventListener("keydown", (e) => {
 let micStream = null, analyser = null, micData = null, micRAF = 0, blowFrames = 0, blown = false;
 async function enableMic() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    $("micHint").textContent = "这里无法使用麦克风，点下方按钮也能吹灭";
+    $("micHint").textContent = "这里无法使用麦克风，点「吹灭蜡烛」就好";
     return;
   }
   try {
@@ -607,10 +616,11 @@ async function enableMic() {
     analyser.fftSize = 1024;
     src.connect(analyser);
     micData = new Uint8Array(analyser.fftSize);
-    $("micHint").textContent = "点「吹灭蜡烛」，或对着麦克风吹气";
+    $("micHint").textContent = "现在对着屏幕吹气吧";
+    $("micBtn").hidden = true;
     trackBlow();
   } catch (err) {
-    $("micHint").textContent = "麦克风没授权也没关系，点下方按钮就能吹灭";
+    $("micHint").textContent = "麦克风没授权也没关系，点「吹灭蜡烛」就好";
   }
 }
 function trackBlow() {
@@ -620,7 +630,6 @@ function trackBlow() {
   for (let i = 0; i < micData.length; i++) { const v = (micData[i] - 128) / 128; sum += v * v; }
   const rms = Math.sqrt(sum / micData.length);
   const level = Math.min(1, rms * 5);
-  $("blowFill").style.width = (level * 100) + "%";
   blowFrames = level > 0.58 ? blowFrames + 1 : Math.max(0, blowFrames - 2);
   if (blowFrames > 8) { blowOut(); return; }
   micRAF = requestAnimationFrame(trackBlow);
@@ -631,7 +640,7 @@ function blowOut() {
   cancelAnimationFrame(micRAF);
   if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
   $("cake").classList.add("blown");
-  $("blowFill").style.width = "0%";
+  $("micBtn").hidden = true;
   $("micHint").textContent = "愿望已经飞出去了";
   for (let i = 0; i < 8; i++) setTimeout(() => firework(), i * 320);
   setTimeout(() => confetti(120), 650);
@@ -661,6 +670,7 @@ async function typeLetter() {
   }
   const cursor = document.createElement("span");
   cursor.className = "cursor"; body.appendChild(cursor);
+  $("skipType").hidden = true;
 }
 
 /* ---------- 照片墙 ---------- */
@@ -685,9 +695,10 @@ function goTo(i) {
   scenes[current].classList.remove("active");
   current = i;
   scenes[i].classList.add("active");
+  const heading = scenes[i].querySelector("h1,h2");
+  if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
   if (i === 1) { ensureAudio(); if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); startLoop(); $("togglePlay").textContent = "暂停演奏"; }
   else stopLoop();
-  if (i === 2 && !blowFrames) enableMic();
   if (i === 3) typeLetter();
   if (i === 4) showFinale();
 }
@@ -722,6 +733,7 @@ $("envelope").addEventListener("keydown", (e) => {
 $("toPiano").addEventListener("click", () => goTo(1));
 $("toCake").addEventListener("click", () => goTo(2));
 $("blowBtn").addEventListener("click", blowOut);
+$("micBtn").addEventListener("click", enableMic);
 $("toLetter").addEventListener("click", () => goTo(3));
 $("skipType").addEventListener("click", () => { skipTyped = true; });
 $("toFinale").addEventListener("click", () => goTo(4));
@@ -739,7 +751,9 @@ $("replay").addEventListener("click", () => {
   $("cake").classList.remove("blown");
   $("wishCard").classList.remove("show");
   $("blowBtn").hidden = false; $("toLetter").hidden = true;
-  $("blowFill").style.width = "0%";
+  $("skipType").hidden = false;
+  $("micBtn").hidden = false;
+  $("micHint").textContent = "点「吹灭蜡烛」就好，也可以开启麦克风吹气";
   parts.length = 0;
   goTo(0);
 });
