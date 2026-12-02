@@ -122,7 +122,7 @@ h1,h2,p{margin:0}
 
 /* 幕三：蛋糕 —— 双层奶油蛋糕，蛋糕体、奶油波与裱花彼此重叠连成一体 */
 .cake-stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
-.cake{position:relative;width:min(88vw,340px)}
+.cake{position:relative;width:min(80vw,280px)}
 .cake svg{width:100%;height:auto;display:block;overflow:visible}
 .piping circle{fill:url(#pipeBlue);stroke:#9dbfdf;stroke-width:.7}
 .wave{fill:#fff2f8;stroke:#f0d4e2;stroke-width:.8}
@@ -180,7 +180,7 @@ h1,h2,p{margin:0}
 .signature{font-size:13px;letter-spacing:.24em;color:var(--muted)}
 #soundToggle{position:fixed;right:16px;top:16px;z-index:70;font-size:12px;padding:8px 14px}
 @media (max-width:520px){
-  .cake{width:min(92vw,320px)}
+  .cake{width:min(86vw,260px)}
   .paper{max-height:58vh}
   .controls .btn{padding:11px 18px}
 }
@@ -233,7 +233,7 @@ h1,h2,p{margin:0}
     </div>
     <div class="cake-stage">
       <div class="cake" id="cake">
-        <svg viewBox="0 0 440 410" role="img" aria-label="双层奶油生日蛋糕，顶部有一支点燃的蜡烛">
+        <svg viewBox="20 0 340 410" role="img" aria-label="双层奶油生日蛋糕，顶部有一支点燃的蜡烛">
           <defs>
             <linearGradient id="cakeCream" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#fffdf3"/><stop offset=".55" stop-color="#fbf3e0"/><stop offset="1" stop-color="#f0e2c8"/>
@@ -269,21 +269,6 @@ h1,h2,p{margin:0}
               <path d="M-9 -6 Q-6 -12 -1 -13" stroke="#ffffff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/>
             </g>
           </defs>
-
-          <g opacity=".92">
-            <ellipse cx="350" cy="80" rx="32" ry="42" fill="#b9d8f3" stroke="#6f9fc9" stroke-width="1.2"/>
-            <path d="M350 122 l-5 8 h10 z" fill="#6f9fc9"/>
-            <path d="M350 130 Q342 188 300 236" fill="none" stroke="#9a9a9a" stroke-width="1"/>
-            <ellipse cx="298" cy="112" rx="28" ry="37" fill="#ffe39a" stroke="#d8b45c" stroke-width="1.2"/>
-            <path d="M298 149 l-5 7 h10 z" fill="#d8b45c"/>
-            <path d="M298 156 Q296 196 302 234" fill="none" stroke="#9a9a9a" stroke-width="1"/>
-            <ellipse cx="398" cy="132" rx="28" ry="37" fill="#f8c5cf" stroke="#d38e9e" stroke-width="1.2"/>
-            <path d="M398 169 l-5 7 h10 z" fill="#d38e9e"/>
-            <path d="M398 176 Q386 210 306 240" fill="none" stroke="#9a9a9a" stroke-width="1"/>
-            <ellipse cx="341" cy="64" rx="6" ry="10" fill="#ffffff" opacity=".45"/>
-            <ellipse cx="290" cy="99" rx="5" ry="8" fill="#ffffff" opacity=".45"/>
-            <ellipse cx="390" cy="119" rx="5" ry="8" fill="#ffffff" opacity=".45"/>
-          </g>
 
           <ellipse cx="190" cy="378" rx="152" ry="16" fill="rgba(0,0,0,.26)"/>
           <ellipse cx="190" cy="364" rx="152" ry="17" fill="#f4eee5" stroke="#d8cfc1" stroke-width="1"/>
