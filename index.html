@@ -141,29 +141,83 @@ h1,h2,p{margin:0}
 .line.sign{text-align:right;margin-top:14px;font-weight:600}
 .cursor{display:inline-block;width:7px;height:1em;background:#c24178;vertical-align:-2px;animation:blink .9s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.photo-area{margin-top:18px;border-top:1px dashed rgba(155,70,107,.3);padding-top:14px}
-.upload-btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid rgba(155,70,107,.35);color:#9b466b;font-size:13px;cursor:pointer}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:14px}
-.photo{margin:0;aspect-ratio:1;overflow:hidden;border-radius:10px;background:#f3e5ec;opacity:0;animation:fadeUp .6s ease forwards}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .tip{font-size:12px;color:#a78c9a;margin-top:10px}
 
-/* 幕五：终章 */
+/* 幕五：往昔回忆 · 炫彩照片墙 */
+.memory-head{text-align:center}
+.memory-head .rainbow-sub{
+  font-size:clamp(26px,6vw,42px);font-weight:600;letter-spacing:.1em;
+  background:linear-gradient(90deg,#ff7eb3,#ffd76e,#7ef0d0,#8ab6ff,#c79bff,#ff7eb3);
+  background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;
+}
+.memory-head p{margin-top:6px;font-size:13px;color:var(--muted)}
+.wall{
+  width:min(94vw,900px);display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));
+  gap:12px;padding:4px;align-content:start;
+}
+.wall-item{
+  position:relative;aspect-ratio:1;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;
+  background:rgba(255,255,255,.07);box-shadow:0 8px 22px rgba(0,0,0,.3);
+  animation:wallIn .55s ease both;transition:transform .25s ease,box-shadow .25s ease;
+}
+.wall-item:nth-child(3n){aspect-ratio:.78}
+.wall-item:nth-child(4n){aspect-ratio:1.24}
+.wall-item::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 2px var(--halo,#ffffff),0 0 16px var(--halo,transparent);
+  opacity:.85;mix-blend-mode:screen;
+}
+.wall-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.wall-item:hover,.wall-item:focus-visible{transform:translateY(-5px) rotate(-1deg);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.wall-item:hover img{transform:scale(1.08)}
+.wall-item:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes wallIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+.lightbox{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  background:rgba(8,4,18,.9);backdrop-filter:blur(10px);padding:24px;
+}
+.lightbox.open{display:flex;animation:lightboxIn .25s ease}
+@keyframes lightboxIn{from{opacity:0}to{opacity:1}}
+.lightbox img{
+  max-width:min(90vw,900px);max-height:76vh;object-fit:contain;border-radius:14px;
+  box-shadow:0 24px 70px rgba(0,0,0,.65);cursor:pointer;
+}
+.lb-btn{
+  position:absolute;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s ease;
+}
+.lb-btn:hover{background:rgba(255,255,255,.24)}
+.lb-close{top:20px;right:20px;font-size:18px}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-counter{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.2em;color:#ffe0ec}
+.lb-tip{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted)}
+
+/* 幕六：终章 */
 .finale{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
 .finale-kicker{font-size:12px;letter-spacing:.42em;color:var(--muted)}
-.rose-bouquet{width:min(78vw,270px);margin:-4px 0 2px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.35));animation:bouquetIn 1s ease-out both}
-.rose-bouquet svg{width:100%;height:auto;display:block;overflow:visible}
+.rose-photo{
+  position:relative;width:min(66vw,220px);margin:-6px 0 2px;border-radius:16px;overflow:hidden;
+  box-shadow:0 18px 42px rgba(76,29,149,.45),0 0 0 3px rgba(255,255,255,.88),0 0 46px rgba(255,190,240,.28);
+  animation:bouquetIn 1s ease-out both;
+}
+.rose-photo img{width:100%;height:auto;display:block}
+.rose-sparkles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 @keyframes bouquetIn{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
 .bq-spark{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 5px rgba(255,255,255,.95));animation:bqTwinkle 2.6s ease-in-out infinite}
 @keyframes bqTwinkle{0%,100%{opacity:.2;transform:scale(.45)}50%{opacity:1;transform:scale(1.2)}}
 .rainbow-text{
   font-size:clamp(38px,9vw,82px);font-weight:600;letter-spacing:.04em;line-height:1.3;
-  background:linear-gradient(90deg,#ff7eb3,#ffd76e,#7ef0d0,#8ab6ff,#c79bff,#ff7eb3);
-  background-size:300% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:shine 5s linear infinite;
 }
-.rainbow-text span{display:inline-block;animation:wave 2.4s ease-in-out infinite}
+.rainbow-text span{
+  display:inline-block;
+  background:linear-gradient(90deg,#ff7eb3,#ffd76e,#7ef0d0,#8ab6ff,#c79bff,#ff7eb3);
+  background-size:300% auto;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:wave 2.4s ease-in-out infinite,shine 5s linear infinite;
+}
 @keyframes shine{to{background-position:300% center}}
 @keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .final-wish{font-size:clamp(15px,3.4vw,20px);color:#ffe0ec;line-height:1.9;max-width:28em}
@@ -394,171 +448,54 @@ h1,h2,p{margin:0}
     <article class="paper">
       <h2>致我最爱的你</h2>
       <div id="letterBody"></div>
-      <div class="photo-area">
-        <label class="upload-btn">添加我们的照片<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
-        <p class="tip">照片只在你的设备里显示，不会上传</p>
-        <div class="photo-grid" id="photoGrid"></div>
-      </div>
     </article>
     <div class="controls">
       <button class="btn" id="skipType" type="button">跳过打字</button>
+      <button class="btn primary" id="toMemories" type="button">去看看我们的回忆 →</button>
+    </div>
+  </section>
+
+  <section class="scene" id="s4" aria-label="往昔回忆">
+    <div class="memory-head">
+      <h2 class="rainbow-sub">往昔回忆</h2>
+      <p>每一张，都是我们一起走过的日子 · 点开看看</p>
+    </div>
+    <div class="wall" id="photoWall"></div>
+    <div class="controls">
       <button class="btn primary" id="toFinale" type="button">收下这份祝福 →</button>
     </div>
   </section>
 
-  <section class="scene" id="s4" aria-label="终章">
+  <section class="scene" id="s5" aria-label="终章">
     <div class="finale">
       <p class="finale-kicker">HAPPY BIRTHDAY</p>
       <h1 class="rainbow-text" id="finalTitle"></h1>
-      <div class="rose-bouquet" aria-hidden="true">
-        <svg viewBox="32 38 246 258" role="img" aria-label="红玫瑰与满天星组成的麻布花束，花朵上闪着星光">
+      <div class="rose-photo" aria-hidden="true">
+        <img src="rose.jpeg" alt="">
+        <svg class="rose-sparkles" viewBox="0 0 1536 2048" preserveAspectRatio="xMidYMid meet">
           <defs>
-            <radialGradient id="rbPetal" cx=".38" cy=".3" r=".8">
-              <stop offset="0" stop-color="#ff6a5e"/><stop offset=".5" stop-color="#d81f24"/><stop offset="1" stop-color="#8b0d16"/>
-            </radialGradient>
-            <radialGradient id="rbMid" cx=".4" cy=".35" r=".75">
-              <stop offset="0" stop-color="#ff8b74"/><stop offset=".55" stop-color="#e32a2a"/><stop offset="1" stop-color="#a01118"/>
-            </radialGradient>
-            <linearGradient id="rbLeaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#7eae55"/><stop offset=".55" stop-color="#3f7a34"/><stop offset="1" stop-color="#1d4a22"/>
-            </linearGradient>
-            <linearGradient id="rbBurlap" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#e0c79b"/><stop offset=".5" stop-color="#c2a271"/><stop offset="1" stop-color="#9c7c50"/>
-            </linearGradient>
-            <pattern id="rbWeave" width="7" height="7" patternUnits="userSpaceOnUse">
-              <path d="M0 0 H7 M0 0 V7" stroke="#8c6c43" stroke-width=".7" opacity=".45"/>
-              <path d="M3.5 0 V7 M0 3.5 H7" stroke="#f0dcb4" stroke-width=".6" opacity=".38"/>
-            </pattern>
-            <g id="rbRose">
-              <path d="M0 3 C-21 4 -29 -14 -18 -27 C-8 -38 11 -32 15 -19 C21 -4 12 7 0 3 Z" fill="url(#rbPetal)" stroke="#84101a" stroke-width=".9"/>
-              <path d="M-17 -4 C-23 -17 -11 -29 2 -27 C15 -25 19 -12 10 -4 C4 2 -9 2 -17 -4 Z" fill="url(#rbMid)"/>
-              <path d="M-11 -7 C-13 -17 -3 -23 5 -18 C13 -14 10 -4 2 -2 C-3 -1 -9 -4 -11 -7 Z" fill="#d42727"/>
-              <path d="M-6 -9 C-7 -15 0 -18 5 -14 C9 -11 6 -5 1 -5 C-2 -5 -5 -6 -6 -9 Z" fill="#a9151b"/>
-              <path d="M-2 -10 C-2 -13 3 -14 4 -10 C4 -8 0 -7 -2 -10 Z" fill="#7b0c14"/>
-              <path d="M-18 -6 C-15 -18 -3 -26 8 -22 C18 -18 18 -8 10 -2" fill="none" stroke="#ff8f78" stroke-width="1.4" opacity=".78"/>
-              <path d="M-14 -12 C-9 -21 2 -24 10 -19" fill="none" stroke="#ffb39a" stroke-width="1.2" opacity=".8"/>
-              <path d="M-8 -5 C-4 -10 4 -10 8 -6" fill="none" stroke="#ffc2ad" stroke-width="1" opacity=".7"/>
-              <path d="M-3 -8 C-1 -11 3 -11 4 -8" fill="none" stroke="#ffd0b8" stroke-width=".8" opacity=".65"/>
-            </g>
-            <g id="rbLeaf">
-              <path d="M0 0 C9 -12 26 -15 34 -5 C24 9 8 11 0 0 Z" fill="url(#rbLeaf)" stroke="#225022" stroke-width=".7"/>
-              <path d="M2 -1 C12 -4 23 -5 32 -5" fill="none" stroke="#c4e0a8" stroke-width=".7" opacity=".55"/>
-            </g>
-            <g id="rbGypsophila">
-              <g fill="#fffdf3" stroke="#e6e2cc" stroke-width=".35">
-                <circle cx="0" cy="0" r="2.6"/><circle cx="6" cy="-3" r="2.1"/><circle cx="-5" cy="-4" r="2.2"/>
-                <circle cx="3" cy="-8" r="2"/><circle cx="-7" cy="3" r="1.9"/><circle cx="7" cy="4" r="1.8"/>
-                <circle cx="0" cy="-12" r="1.7"/><circle cx="-3" cy="8" r="1.6"/>
-              </g>
-              <g stroke="#d9d4bd" stroke-width=".5" opacity=".8">
-                <path d="M0 0 L6 -3 M0 0 L-5 -4 M0 0 L3 -8 M0 0 L-7 3 M0 0 L7 4 M0 0 L0 -12 M0 0 L-3 8"/>
-              </g>
-            </g>
-            <g id="rbSpark">
-              <path d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10 Z" fill="#ffffff"/>
-              <circle r="1.5" fill="#ffffff"/>
+            <g id="photoSpark">
+              <path d="M0 -26 Q0 0 26 0 Q0 0 0 26 Q0 0 -26 0 Q0 0 0 -26 Z" fill="#ffffff"/>
+              <circle r="4.5" fill="#ffffff"/>
             </g>
           </defs>
-
-          <g stroke="#4c7a3c" fill="none" stroke-linecap="round">
-            <path d="M102 226 Q138 168 172 78" stroke-width="2.6"/>
-            <path d="M104 224 Q150 172 216 82" stroke-width="2.4"/>
-            <path d="M106 226 Q170 168 252 106" stroke-width="2.4"/>
-            <path d="M104 226 Q132 166 136 98" stroke-width="2.2"/>
-            <path d="M104 226 Q154 190 196 124" stroke-width="2.2"/>
-            <path d="M104 226 Q118 180 106 132" stroke-width="2"/>
-            <path d="M104 226 Q168 208 232 146" stroke-width="2"/>
-            <path d="M104 226 Q126 216 148 176" stroke-width="2"/>
+          <g>
+            <g transform="translate(320,690) scale(0.9)"><g class="bq-spark" style="animation-delay:0s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(520,760) scale(1.1)"><g class="bq-spark" style="animation-delay:0.35s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(760,640) scale(0.85)"><g class="bq-spark" style="animation-delay:0.7s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(980,730) scale(1)"><g class="bq-spark" style="animation-delay:0.15s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(1180,660) scale(0.8)"><g class="bq-spark" style="animation-delay:1.0s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(1350,820) scale(0.75)"><g class="bq-spark" style="animation-delay:0.55s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(250,880) scale(0.9)"><g class="bq-spark" style="animation-delay:0.85s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(480,950) scale(1.05)"><g class="bq-spark" style="animation-delay:0.45s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(700,880) scale(0.8)"><g class="bq-spark" style="animation-delay:1.2s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(920,970) scale(0.95)"><g class="bq-spark" style="animation-delay:0.25s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(1120,900) scale(0.85)"><g class="bq-spark" style="animation-delay:0.95s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(1320,1020) scale(0.7)"><g class="bq-spark" style="animation-delay:0.6s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(620,1080) scale(1)"><g class="bq-spark" style="animation-delay:0.4s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(860,1120) scale(0.8)"><g class="bq-spark" style="animation-delay:1.35s"><use href="#photoSpark"/></g></g>
+            <g transform="translate(1050,1080) scale(0.9)"><g class="bq-spark" style="animation-delay:0.75s"><use href="#photoSpark"/></g></g>
           </g>
-
-          <path d="M96 252 Q158 184 232 112 L262 146 Q190 222 124 278 Z" fill="url(#rbBurlap)" stroke="#8c6c43" stroke-width="1.4"/>
-          <path d="M96 252 Q158 184 232 112 L262 146 Q190 222 124 278 Z" fill="url(#rbWeave)"/>
-          <path d="M104 250 Q166 188 236 120" fill="none" stroke="#f3e0bb" stroke-width="2" opacity=".65"/>
-          <path d="M124 278 Q190 222 262 146" fill="none" stroke="#7d5f38" stroke-width="2" opacity=".55"/>
-          <path d="M120 262 Q172 206 244 132 M112 270 Q158 214 226 146" fill="none" stroke="#a38355" stroke-width=".8" opacity=".5"/>
-          <path d="M232 112 L262 146" stroke="#efdcb6" stroke-width="2.5"/>
-
-          <use href="#rbLeaf" transform="translate(222,122) rotate(-62) scale(1.05)"/>
-          <use href="#rbLeaf" transform="translate(198,104) rotate(-100) scale(.95)"/>
-          <use href="#rbLeaf" transform="translate(246,138) rotate(-24) scale(.9)"/>
-          <use href="#rbLeaf" transform="translate(126,110) rotate(-150) scale(.9)"/>
-          <use href="#rbLeaf" transform="translate(116,150) rotate(172) scale(.95)"/>
-          <use href="#rbLeaf" transform="translate(150,160) rotate(140) scale(.8)"/>
-          <use href="#rbLeaf" transform="translate(200,158) rotate(-18) scale(.85)"/>
-          <use href="#rbLeaf" transform="translate(136,196) rotate(160) scale(.8)"/>
-          <use href="#rbLeaf" transform="translate(230,150) rotate(-8) scale(.8)"/>
-
-          <g opacity=".96">
-            <use href="#rbGypsophila" transform="translate(154,58) scale(1.05)"/>
-            <use href="#rbGypsophila" transform="translate(196,64) scale(.95)"/>
-            <use href="#rbGypsophila" transform="translate(238,90) scale(.9)"/>
-            <use href="#rbGypsophila" transform="translate(120,88) scale(.9)"/>
-            <use href="#rbGypsophila" transform="translate(172,102) scale(.8)"/>
-            <use href="#rbGypsophila" transform="translate(222,122) scale(.8)"/>
-            <use href="#rbGypsophila" transform="translate(102,130) scale(.85)"/>
-            <use href="#rbGypsophila" transform="translate(154,146) scale(.8)"/>
-            <use href="#rbGypsophila" transform="translate(198,168) scale(.75)"/>
-          </g>
-
-          <use href="#rbRose" transform="translate(174,74) scale(1.15)"/>
-          <use href="#rbRose" transform="translate(216,80) rotate(12) scale(1.05)"/>
-          <use href="#rbRose" transform="translate(252,108) rotate(24) scale(.95)"/>
-          <use href="#rbRose" transform="translate(136,96) rotate(-16) scale(1.05)"/>
-          <use href="#rbRose" transform="translate(194,118) rotate(8) scale(1.1)"/>
-          <use href="#rbRose" transform="translate(114,138) rotate(-26) scale(.95)"/>
-          <use href="#rbRose" transform="translate(238,144) rotate(20) scale(.9)"/>
-          <use href="#rbRose" transform="translate(158,160) rotate(-10) scale(1.05)"/>
-          <use href="#rbRose" transform="translate(106,180) rotate(-30) scale(.85)"/>
-          <use href="#rbRose" transform="translate(204,178) rotate(14) scale(.88)"/>
-          <use href="#rbRose" transform="translate(140,196) rotate(-14) scale(.92)"/>
-          <use href="#rbRose" transform="translate(190,190) rotate(10) scale(.82)"/>
-          <use href="#rbRose" transform="translate(166,216) rotate(-8) scale(.72)"/>
-
-          <use href="#rbLeaf" transform="translate(160,48) rotate(-92) scale(.85)"/>
-          <use href="#rbLeaf" transform="translate(226,66) rotate(-48) scale(.78)"/>
-          <use href="#rbLeaf" transform="translate(98,116) rotate(168) scale(.75)"/>
-          <use href="#rbLeaf" transform="translate(216,154) rotate(-12) scale(.7)"/>
-          <use href="#rbLeaf" transform="translate(118,72) rotate(-132) scale(.8)"/>
-          <use href="#rbLeaf" transform="translate(244,86) rotate(-32) scale(.78)"/>
-          <use href="#rbLeaf" transform="translate(112,178) rotate(176) scale(.75)"/>
-          <use href="#rbLeaf" transform="translate(224,182) rotate(-6) scale(.75)"/>
-          <use href="#rbLeaf" transform="translate(148,224) rotate(158) scale(.72)"/>
-          <use href="#rbLeaf" transform="translate(196,216) rotate(18) scale(.7)"/>
-          <g opacity=".95">
-            <use href="#rbGypsophila" transform="translate(156,66) scale(.85)"/>
-            <use href="#rbGypsophila" transform="translate(198,94) scale(.75)"/>
-            <use href="#rbGypsophila" transform="translate(232,120) scale(.72)"/>
-            <use href="#rbGypsophila" transform="translate(122,116) scale(.8)"/>
-            <use href="#rbGypsophila" transform="translate(176,142) scale(.7)"/>
-            <use href="#rbGypsophila" transform="translate(126,166) scale(.72)"/>
-            <use href="#rbGypsophila" transform="translate(180,182) scale(.68)"/>
-          </g>
-
-          <g class="bouquet-sparkles" fill="#ffffff">
-            <g transform="translate(174,60)"><g class="bq-spark" style="animation-delay:0s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(222,72) scale(.8)"><g class="bq-spark" style="animation-delay:.35s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(250,100) scale(.7)"><g class="bq-spark" style="animation-delay:.7s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(136,86) scale(.85)"><g class="bq-spark" style="animation-delay:1.05s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(196,108) scale(.75)"><g class="bq-spark" style="animation-delay:.2s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(112,128) scale(.7)"><g class="bq-spark" style="animation-delay:.9s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(240,136) scale(.65)"><g class="bq-spark" style="animation-delay:.55s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(156,150) scale(.9)"><g class="bq-spark" style="animation-delay:1.2s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(106,172) scale(.6)"><g class="bq-spark" style="animation-delay:.45s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(204,168) scale(.7)"><g class="bq-spark" style="animation-delay:1.4s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(140,188) scale(.65)"><g class="bq-spark" style="animation-delay:.8s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(190,176) scale(.72)"><g class="bq-spark" style="animation-delay:1.55s"><use href="#rbSpark"/></g></g>
-            <g transform="translate(166,204) scale(.6)"><g class="bq-spark" style="animation-delay:.25s"><use href="#rbSpark"/></g></g>
-          </g>
-
-          <path d="M92 244 Q80 232 72 246 Q64 260 78 268 Q90 274 100 260 Z" fill="url(#rbBurlap)" stroke="#8c6c43" stroke-width="1.2"/>
-          <path d="M92 244 Q80 232 72 246 Q64 260 78 268 Q90 274 100 260 Z" fill="url(#rbWeave)"/>
-          <path d="M96 256 Q68 244 54 262 Q44 276 60 288 Q76 296 92 276 Z" fill="url(#rbBurlap)" stroke="#8c6c43" stroke-width="1.2"/>
-          <path d="M96 256 Q68 244 54 262 Q44 276 60 288 Q76 296 92 276 Z" fill="url(#rbWeave)"/>
-          <path d="M98 260 Q120 232 138 246 Q150 258 132 272 Q116 282 100 268 Z" fill="url(#rbBurlap)" stroke="#8c6c43" stroke-width="1.2"/>
-          <path d="M98 260 Q120 232 138 246 Q150 258 132 272 Q116 282 100 268 Z" fill="url(#rbWeave)"/>
-          <path d="M60 266 Q82 250 96 258 M88 262 Q108 244 126 252" fill="none" stroke="#8c6c43" stroke-width=".9" opacity=".6"/>
-          <circle cx="96" cy="258" r="6" fill="#cf3c34" stroke="#8e1c1c" stroke-width="1"/>
-          <circle cx="93" cy="255" r="1.8" fill="#ff9b82" opacity=".8"/>
         </svg>
       </div>
       <p class="final-wish" id="finalWish"></p>
@@ -567,6 +504,15 @@ h1,h2,p{margin:0}
     </div>
   </section>
 </main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="回忆照片浏览">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+  <img id="lightboxImg" alt="回忆照片" tabindex="0">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+  <p class="lb-tip">点击图片看下一张 · ← → 切换 · Esc 关闭</p>
+  <p class="lb-counter" id="lbCounter"></p>
+</div>
 
 <script>
 "use strict";
@@ -587,7 +533,7 @@ const CONFIG = {
     { text: "老婆，生日快乐！愿以后的日子，我们一家人越来越好。❤️", cls: "sign" }
   ],
   finalWish: "愿往后的每一年，你都依然眼里有光，心里有我。",
-  signature: "永远爱你的我"
+  signature: "永远爱你的老公"
 };
 /* ================================================ */
 
@@ -1175,19 +1121,63 @@ async function typeLetter() {
   $("skipType").hidden = true;
 }
 
-/* ---------- 照片墙 ---------- */
-$("photoInput").addEventListener("change", (e) => {
-  for (const file of e.target.files) {
-    if (!file.type.startsWith("image/")) continue;
-    const url = URL.createObjectURL(file);
-    const fig = document.createElement("figure");
-    fig.className = "photo";
-    const img = document.createElement("img");
-    img.src = url; img.alt = "我们的照片"; img.loading = "lazy";
-    fig.appendChild(img);
-    $("photoGrid").appendChild(fig);
-  }
-  e.target.value = "";
+/* ---------- 往昔回忆：炫彩照片墙 ---------- */
+const MEMORY_PHOTOS = [
+  { src: "images/IMG_2176.jpeg", halo: "#ff7eb3" },
+  { src: "images/IMG_2357.jpeg", halo: "#ffd76e" },
+  { src: "images/IMG_2950.JPG",  halo: "#7ef0d0" },
+  { src: "images/IMG_2951.JPG",  halo: "#8ab6ff" },
+  { src: "images/IMG_3896.JPG",  halo: "#c79bff" },
+  { src: "images/IMG_3898.JPG",  halo: "#ff9f87" },
+  { src: "images/IMG_3899.JPG",  halo: "#9ce6ff" },
+  { src: "images/IMG_3900.JPG",  halo: "#ffb3d9" },
+  { src: "images/IMG_3901.JPG",  halo: "#e3ff9b" },
+  { src: "images/IMG_4276.jpeg", halo: "#ffc46e" },
+  { src: "images/IMG_4283.jpeg", halo: "#b9a8ff" },
+  { src: "images/IMG_4646.jpeg", halo: "#8ff0c4" }
+];
+const wallEl = $("photoWall");
+MEMORY_PHOTOS.forEach((photo, i) => {
+  const item = document.createElement("button");
+  item.type = "button";
+  item.className = "wall-item";
+  item.style.setProperty("--halo", photo.halo);
+  item.style.animationDelay = ((i % 6) * 0.06) + "s";
+  item.setAttribute("aria-label", "查看第 " + (i + 1) + " 张回忆照片");
+  const img = document.createElement("img");
+  img.src = photo.src;
+  img.alt = "我们的回忆 " + (i + 1);
+  img.loading = "lazy";
+  item.appendChild(img);
+  item.addEventListener("click", () => openLightbox(i));
+  wallEl.appendChild(item);
+});
+let photoIndex = 0;
+function renderLightbox() {
+  $("lightboxImg").src = MEMORY_PHOTOS[photoIndex].src;
+  $("lightboxImg").alt = "我们的回忆 " + (photoIndex + 1);
+  $("lbCounter").textContent = (photoIndex + 1) + " / " + MEMORY_PHOTOS.length;
+}
+function openLightbox(i) {
+  photoIndex = i;
+  renderLightbox();
+  $("lightbox").classList.add("open");
+}
+function closeLightbox() { $("lightbox").classList.remove("open"); }
+function stepPhoto(d) {
+  photoIndex = (photoIndex + d + MEMORY_PHOTOS.length) % MEMORY_PHOTOS.length;
+  renderLightbox();
+}
+$("lbClose").addEventListener("click", closeLightbox);
+$("lbPrev").addEventListener("click", () => stepPhoto(-1));
+$("lbNext").addEventListener("click", () => stepPhoto(1));
+$("lightboxImg").addEventListener("click", () => stepPhoto(1));
+$("lightbox").addEventListener("click", (e) => { if (e.target === $("lightbox")) closeLightbox(); });
+document.addEventListener("keydown", (e) => {
+  if (!$("lightbox").classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  else if (e.key === "ArrowLeft") stepPhoto(-1);
+  else if (e.key === "ArrowRight") stepPhoto(1);
 });
 
 /* ---------- 场景流转 ---------- */
@@ -1202,7 +1192,7 @@ function goTo(i) {
   if (i === 1) { ensureAudio(); if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); startLoop(); $("togglePlay").textContent = "暂停演奏"; }
   else stopLoop();
   if (i === 3) typeLetter();
-  if (i === 4) showFinale();
+  if (i === 5) showFinale();
 }
 function openEnvelope() {
   const env = $("envelope");
@@ -1239,7 +1229,8 @@ $("blowBtn").addEventListener("click", blowOut);
 $("micBtn").addEventListener("click", enableMic);
 $("toLetter").addEventListener("click", () => goTo(3));
 $("skipType").addEventListener("click", () => { skipTyped = true; });
-$("toFinale").addEventListener("click", () => goTo(4));
+$("toMemories").addEventListener("click", () => goTo(4));
+$("toFinale").addEventListener("click", () => goTo(5));
 $("togglePlay").addEventListener("click", () => {
   if (playing) { stopLoop(); $("togglePlay").textContent = "继续演奏"; }
   else { startLoop(); $("togglePlay").textContent = "暂停演奏"; }
@@ -1251,6 +1242,7 @@ $("soundToggle").addEventListener("click", () => {
   $("soundToggle").textContent = "声音：" + (muted ? "关" : "开");
 });
 $("replay").addEventListener("click", () => {
+  closeLightbox();
   blown = false; blowFrames = 0; typed = false; skipTyped = false;
   $("cake").classList.remove("blown");
   $("wishCard").classList.remove("show");
