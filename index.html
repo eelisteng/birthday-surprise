@@ -1362,7 +1362,7 @@ function openEnvelope() {
 function showFinale() {
   const title = $("finalTitle");
   title.textContent = "";
-  for (const [i, ch] of Array.from("生日快乐，" + CONFIG.herName).entries()) {
+  for (const [i, ch] of Array.from("生日快乐").entries()) {
     const span = document.createElement("span");
     span.textContent = ch;
     span.style.animationDelay = (i * 0.07) + "s";
