@@ -72,11 +72,12 @@ h1,h2,p{margin:0}
 
 /* 幕一：信封 */
 .envelope{position:relative;width:min(80vw,330px);aspect-ratio:1.46;cursor:pointer;perspective:1000px;background:none;border:0;padding:0}
-.env-back{position:absolute;inset:0;border-radius:14px;background:#ffe7f1;box-shadow:0 22px 60px rgba(255,126,179,.22)}
+.env-back{position:absolute;inset:0;z-index:1;border-radius:14px;background:#ffe7f1;box-shadow:0 22px 60px rgba(255,126,179,.22)}
 .env-letter{
-  position:absolute;left:7%;right:7%;top:5%;height:90%;z-index:2;
+  position:absolute;left:7%;right:7%;top:5%;height:90%;z-index:0;
   background:linear-gradient(#fffdf7,#fff3e6);border-radius:8px;color:#5a3346;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 6px 16px rgba(120,50,80,.18);
   transition:transform .85s cubic-bezier(.2,.85,.2,1);
 }
 .env-letter .dear{font-size:13px;letter-spacing:.14em;color:#b08096}
@@ -86,7 +87,7 @@ h1,h2,p{margin:0}
 .env-flap{position:absolute;inset:0;z-index:4;border-radius:14px;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top center;background:linear-gradient(150deg,#ffdcea,#ffb0cc);transition:transform .7s ease,opacity .7s ease}
 .seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#ffd76e,#e8a24b);display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.05em;color:#6b3b18;box-shadow:0 4px 12px rgba(0,0,0,.18)}
 .envelope.open .env-flap{transform:rotateX(180deg);opacity:.35}
-.envelope.open .env-letter{transform:translateY(-62%) scale(1.04)}
+.envelope.open .env-letter{transform:translateY(-62%) scale(1.04);z-index:6;box-shadow:0 18px 36px rgba(80,25,55,.32)}
 .envelope.open .seal{opacity:0;transition:opacity .3s}
 
 /* 幕二：紫色水晶三角钢琴 —— 琴身与键盘一体成型 */
@@ -150,6 +151,9 @@ h1,h2,p{margin:0}
 /* 幕五：终章 */
 .finale{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
 .finale-kicker{font-size:12px;letter-spacing:.42em;color:var(--muted)}
+.rose-bouquet{width:min(72vw,250px);margin:-4px 0 2px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.35));animation:bouquetIn 1s ease-out both}
+.rose-bouquet svg{width:100%;height:auto;display:block}
+@keyframes bouquetIn{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
 .rainbow-text{
   font-size:clamp(38px,9vw,82px);font-weight:600;letter-spacing:.04em;line-height:1.3;
   background:linear-gradient(90deg,#ff7eb3,#ffd76e,#7ef0d0,#8ab6ff,#c79bff,#ff7eb3);
@@ -403,6 +407,64 @@ h1,h2,p{margin:0}
     <div class="finale">
       <p class="finale-kicker">HAPPY BIRTHDAY</p>
       <h1 class="rainbow-text" id="finalTitle"></h1>
+      <div class="rose-bouquet" aria-hidden="true">
+        <svg viewBox="0 0 260 230" role="img" aria-label="一捧玫瑰花">
+          <defs>
+            <radialGradient id="rosePetal" cx=".4" cy=".32" r=".78">
+              <stop offset="0" stop-color="#ff9fb0"/><stop offset=".55" stop-color="#e24568"/><stop offset="1" stop-color="#9d1b40"/>
+            </radialGradient>
+            <radialGradient id="roseInner" cx=".42" cy=".36" r=".72">
+              <stop offset="0" stop-color="#ffd6de"/><stop offset=".6" stop-color="#f06684"/><stop offset="1" stop-color="#bd2850"/>
+            </radialGradient>
+            <linearGradient id="roseLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#88c67a"/><stop offset="1" stop-color="#2c6539"/>
+            </linearGradient>
+            <linearGradient id="wrapPaper" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff2f6"/><stop offset="1" stop-color="#eeb4c9"/>
+            </linearGradient>
+            <linearGradient id="wrapSide" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe0ea"/><stop offset="1" stop-color="#df89aa"/>
+            </linearGradient>
+            <g id="roseBloom">
+              <path d="M0 0 C-17 -7 -23 -24 -12 -34 C-3 -41 11 -38 17 -28 C25 -17 17 1 0 0 Z" fill="url(#rosePetal)" stroke="#9d1b40" stroke-width=".8"/>
+              <path d="M-2 -3 C-15 -11 -14 -27 -2 -32 C9 -36 21 -27 18 -15 C16 -4 8 2 -2 -3 Z" fill="url(#roseInner)"/>
+              <path d="M-1 -6 C-10 -12 -7 -22 1 -24 C10 -25 15 -17 10 -10 C7 -5 2 -3 -1 -6 Z" fill="#d64065"/>
+              <path d="M0 -9 C-6 -13 -3 -19 2 -19 C7 -18 9 -12 4 -9 C2 -7 0 -7 0 -9 Z" fill="#ffa1b4"/>
+              <path d="M2 -12 C-1 -14 0 -17 3 -16 C6 -15 6 -12 2 -12 Z" fill="#b8274b"/>
+            </g>
+            <g id="roseLeafG">
+              <path d="M0 0 C10 -13 27 -15 35 -4 C25 9 8 11 0 0 Z" fill="url(#roseLeaf)" stroke="#2c6539" stroke-width=".7"/>
+              <path d="M2 -1 C12 -4 23 -5 32 -4" fill="none" stroke="#dff2d0" stroke-width=".8" opacity=".6"/>
+            </g>
+          </defs>
+          <g opacity=".95">
+            <path d="M130 92 L128 190" stroke="#3e7a43" stroke-width="3"/>
+            <path d="M84 100 L126 188" stroke="#3e7a43" stroke-width="2.6"/>
+            <path d="M180 100 L134 188" stroke="#3e7a43" stroke-width="2.6"/>
+            <path d="M58 122 L126 188" stroke="#3e7a43" stroke-width="2.4"/>
+            <path d="M204 122 L136 188" stroke="#3e7a43" stroke-width="2.4"/>
+            <use href="#roseLeafG" transform="translate(128,150) rotate(150) scale(.85)"/>
+            <use href="#roseLeafG" transform="translate(132,162) rotate(-30) scale(.8)"/>
+            <use href="#roseLeafG" transform="translate(124,128) rotate(165) scale(.7)"/>
+            <use href="#roseLeafG" transform="translate(137,134) rotate(10) scale(.7)"/>
+            <use href="#roseLeafG" transform="translate(120,178) rotate(140) scale(.65)"/>
+            <use href="#roseLeafG" transform="translate(140,180) rotate(30) scale(.65)"/>
+          </g>
+          <path d="M74 118 L130 96 L186 118 L152 218 L108 218 Z" fill="url(#wrapPaper)" stroke="#e3a3bd" stroke-width="1"/>
+          <path d="M130 96 L186 118 L152 218 L130 206 Z" fill="url(#wrapSide)" opacity=".9"/>
+          <path d="M74 118 L130 96 L108 218 Z" fill="#fff6f9" opacity=".55"/>
+          <path d="M74 118 L130 96 M130 96 L186 118 M108 218 L130 206 L152 218" fill="none" stroke="#d98dac" stroke-width="1" opacity=".8"/>
+          <path d="M112 158 Q130 170 148 158 L150 176 Q130 190 110 176 Z" fill="#c9436b" stroke="#9d2850" stroke-width="1"/>
+          <path d="M112 160 L104 176 L118 172 Z M148 160 L156 176 L142 172 Z" fill="#e06889" stroke="#b54168" stroke-width=".8"/>
+          <circle cx="130" cy="170" r="5" fill="#ffd76e" stroke="#d9a23c" stroke-width="1"/>
+          <use href="#roseBloom" transform="translate(130,70)"/>
+          <use href="#roseBloom" transform="translate(84,88) rotate(-16) scale(.88)"/>
+          <use href="#roseBloom" transform="translate(178,86) rotate(16) scale(.88)"/>
+          <use href="#roseBloom" transform="translate(58,116) rotate(-26) scale(.8)"/>
+          <use href="#roseBloom" transform="translate(204,114) rotate(26) scale(.8)"/>
+          <use href="#roseBloom" transform="translate(130,118) scale(.9)"/>
+        </svg>
+      </div>
       <p class="final-wish" id="finalWish"></p>
       <p class="signature" id="signature"></p>
       <button class="btn" id="replay" type="button">再看一遍</button>
@@ -473,21 +535,28 @@ function drawStars(t) {
 const parts = [];
 let fxRunning = false;
 function runFX() { if (!fxRunning) { fxRunning = true; requestAnimationFrame(tickFX); } }
-function explode(x, y, color, grand, accent) {
+const WARM = ["#fff3d0", "#ffd76e", "#ffc24f", "#ff9a4d", "#ff7a3d", "#ffb463"];
+function explode(x, y, color, grand, accent, withSound) {
   if (grand) {
-    // 终章专属：双层绽放 + 中心闪光，配更宏大的轰鸣
-    sfxGrandBurst();
-    parts.push({ type: "flash", x, y, life: 1, color: "#ffffff", size: 18 });
-    for (let layer = 0; layer < 2; layer++) {
-      const count = layer === 0 ? 96 : 62;
-      const maxS = layer === 0 ? 5.6 : 3.2;
-      for (let i = 0; i < count; i++) {
-        const a = (Math.PI * 2 * i) / count + Math.random() * 0.16 + layer * 0.22;
-        const s = 1.4 + Math.random() * maxS;
-        parts.push({ type: "spark", x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
-          life: 1, color: i % 4 === 0 ? accent : (Math.random() < 0.25 ? "#ffffff" : color),
-          size: 1.2 + Math.random() * 2 });
-      }
+    // 终章专属：金橙色菊花型烟花，长光束放射 + 中心闪光
+    if (withSound !== false) sfxGrandBurst();
+    parts.push({ type: "flash", x, y, life: 1, color: "#fff3d0", size: 24 });
+    const n = 168;
+    for (let i = 0; i < n; i++) {
+      const a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.06;
+      const s = 3.2 + Math.random() * 4.8;
+      parts.push({ type: "spark", x, y, px: x, py: y,
+        vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+        life: 1, decay: 0.006 + Math.random() * 0.004,
+        color: WARM[i % WARM.length], size: 0.9 + Math.random() * 1.1,
+        trail: true, grav: 0.026 + Math.random() * 0.02 });
+    }
+    for (let i = 0; i < 34; i++) {
+      const a = Math.random() * Math.PI * 2, s = 1 + Math.random() * 2.4;
+      parts.push({ type: "spark", x, y, px: x, py: y,
+        vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+        life: 1, decay: 0.008, color: "#fff8e6", size: 0.8 + Math.random(),
+        trail: true, grav: 0.02 });
     }
   } else {
     sfxFirework();
@@ -507,13 +576,17 @@ function firework() {
     tx, ty, t: 0, color: pick(PAL) });
   runFX();
 }
-// 终章专属：带拖尾的绚烂烟花，升空与绽放各有独立音效
+// 终章专属：金橙色菊花烟花，一次升空多朵齐放
 function grandFirework() {
   if (reduceMotion) return;
-  const tx = W * (0.12 + Math.random() * 0.76);
-  const ty = H * (0.1 + Math.random() * 0.36);
-  parts.push({ type: "rocket", sx: tx + (Math.random() - 0.5) * 140, sy: H + 12,
-    tx, ty, t: 0, color: pick(PAL), grand: true, accent: pick(PAL) });
+  const count = 2 + Math.floor(Math.random() * 2);
+  for (let k = 0; k < count; k++) {
+    const tx = W * (0.12 + Math.random() * 0.76);
+    const ty = H * (0.08 + Math.random() * 0.38);
+    parts.push({ type: "rocket", sx: tx + (Math.random() - 0.5) * 140, sy: H + 12,
+      tx, ty, t: 0, color: pick(WARM), grand: true,
+      accent: pick(WARM), withSound: k === 0 });
+  }
   sfxLaunch();
   runFX();
 }
@@ -539,20 +612,32 @@ function tickFX() {
       p.y = p.sy + (p.ty - p.sy) * p.t - 90 * Math.sin(p.t * Math.PI);
       fxCtx.fillStyle = p.color;
       fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.grand ? 3.2 : 2.4, 0, Math.PI * 2); fxCtx.fill();
-      if (p.grand && Math.random() < 0.7) {
-        parts.push({ type: "spark", x: p.x, y: p.y, vx: (Math.random() - 0.5) * 0.6,
-          vy: 0.6 + Math.random(), life: 0.5, color: p.color, size: 1 + Math.random() * 1.4 });
+      if (p.grand && Math.random() < 0.85) {
+        parts.push({ type: "spark", x: p.x, y: p.y, px: p.x, py: p.y,
+          vx: (Math.random() - 0.5) * 0.5, vy: 0.6 + Math.random(),
+          life: 0.6, decay: 0.02, color: p.color, size: 1 + Math.random() * 1.2,
+          trail: true, grav: 0.01 });
       }
-      if (p.t >= 1) { explode(p.tx, p.ty, p.color, p.grand, p.accent); parts.splice(i, 1); }
+      if (p.t >= 1) { explode(p.tx, p.ty, p.color, p.grand, p.accent, p.withSound); parts.splice(i, 1); }
     } else if (p.type === "flash") {
       p.life -= 0.07; p.size += 2.2;
       fxCtx.globalAlpha = Math.max(0, p.life) * 0.85;
       fxCtx.fillStyle = p.color;
       fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fxCtx.fill();
     } else if (p.type === "spark") {
-      p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.99; p.life -= 0.011;
-      fxCtx.fillStyle = p.color;
-      fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fxCtx.fill();
+      p.px = p.x; p.py = p.y;
+      p.x += p.vx; p.y += p.vy;
+      p.vy += (p.grav !== undefined ? p.grav : 0.045);
+      p.vx *= 0.99; p.life -= (p.decay !== undefined ? p.decay : 0.011);
+      if (p.trail) {
+        fxCtx.strokeStyle = p.color;
+        fxCtx.lineWidth = p.size;
+        fxCtx.lineCap = "round";
+        fxCtx.beginPath(); fxCtx.moveTo(p.px, p.py); fxCtx.lineTo(p.x, p.y); fxCtx.stroke();
+      } else {
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fxCtx.fill();
+      }
     } else {
       p.x += p.vx; p.y += p.vy; p.vy += 0.02; p.rot += p.vr; p.life -= 0.0035;
       fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
