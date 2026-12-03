@@ -514,6 +514,7 @@ h1,h2,p{margin:0}
   <p class="lb-counter" id="lbCounter"></p>
 </div>
 
+<script src="audio/sfx.js"></script>
 <script>
 "use strict";
 
@@ -581,7 +582,7 @@ const WARM = ["#fff3d0", "#ffd76e", "#ffc24f", "#ff9a4d", "#ff7a3d", "#ffb463"];
 function explode(x, y, color, grand, accent, withSound) {
   if (grand) {
     // 终章专属：金橙色菊花型烟花，长光束放射 + 中心闪光
-    if (withSound !== false) sfxGrandBurst();
+    if (withSound !== false) sfxGrandBurst(x);
     parts.push({ type: "flash", x, y, life: 1, color: "#fff3d0", size: 24 });
     const n = 168;
     for (let i = 0; i < n; i++) {
@@ -601,7 +602,7 @@ function explode(x, y, color, grand, accent, withSound) {
         trail: true, grav: 0.02 });
     }
   } else {
-    sfxFirework();
+    sfxFirework(x);
     for (let i = 0; i < 62; i++) {
       const a = (Math.PI * 2 * i) / 62 + (Math.random() - 0.5) * 0.18;
       const s = 1.8 + Math.random() * 4.1;
@@ -627,7 +628,7 @@ function grandFirework() {
     const ty = H * (0.08 + Math.random() * 0.38);
     parts.push({ type: "rocket", sx: tx + (Math.random() - 0.5) * 140, sy: H + 12,
       tx, ty, t: 0, color: pick(WARM), grand: true,
-      accent: pick(WARM), withSound: k === 0 });
+      accent: pick(WARM), withSound: true });
   }
   sfxLaunch();
   runFX();
@@ -694,6 +695,8 @@ function tickFX() {
 
 /* ---------- Web Audio 钢琴 ---------- */
 let audioCtx = null, master = null, sfxBus = null, noiseBufferLong = null, muted = false;
+let sfxVerb = null, sfxComp = null, sfxLoadStarted = false, sfxReady = false, activeBursts = 0, burstPlayed = 0, samplePlayed = 0;
+const sfxBuffers = {};
 const NOTE_IDX = { C: 0, "C#": 1, D: 2, "D#": 3, E: 4, F: 5, "F#": 6, G: 7, "G#": 8, A: 9, "A#": 10, B: 11 };
 function freq(note) {
   const m = /^([A-G]#?)(\d)$/.exec(note);
@@ -718,15 +721,30 @@ function ensureAudio() {
   feedback.connect(delay);
   delay.connect(wet);
   wet.connect(audioCtx.destination);
-  // 音效专用总线：不经过音乐回声，保持 clearsound
+  // 音效总线：压缩器防止多声齐放削波，卷积混响给户外空间感
+  sfxComp = audioCtx.createDynamicsCompressor();
+  sfxComp.threshold.value = -17;
+  sfxComp.knee.value = 22;
+  sfxComp.ratio.value = 3.5;
+  sfxComp.attack.value = 0.004;
+  sfxComp.release.value = 0.22;
+  sfxComp.connect(audioCtx.destination);
+  sfxVerb = audioCtx.createConvolver();
+  sfxVerb.buffer = makeImpulse(1.9, 2.6);
+  const verbOut = audioCtx.createGain();
+  verbOut.gain.value = 0.85;
+  sfxVerb.connect(verbOut);
+  verbOut.connect(sfxComp);
+
   sfxBus = audioCtx.createGain();
   sfxBus.gain.value = muted ? 0 : 0.75;
-  sfxBus.connect(audioCtx.destination);
+  sfxBus.connect(sfxComp);
   // 1 秒白噪声，供吹气/礼花/烟花复用
   const nlen = Math.floor(audioCtx.sampleRate * 1);
   noiseBufferLong = audioCtx.createBuffer(1, nlen, audioCtx.sampleRate);
   const nd = noiseBufferLong.getChannelData(0);
   for (let i = 0; i < nlen; i++) nd[i] = Math.random() * 2 - 1;
+  loadSfx();  // 预解码高质量采样；未就绪时音效自动回退到合成版本
 }
 
 /* ---------- 音效：吹蜡烛 / 礼花炮 / 烟花 ---------- */
@@ -778,7 +796,7 @@ function sfxPopper() {
   src.start(t + 0.02); src.stop(t + 0.55);
 }
 // 打字机：短促的机械“嗒”声
-function sfxType() {
+function synthType() {
   if (muted || !sfxBusReady()) return;
   const t = audioCtx.currentTime;
   const src = audioCtx.createBufferSource();
@@ -799,7 +817,7 @@ function sfxType() {
   thock.start(t); thock.stop(t + 0.022);
 }
 // 终章烟花升空：带通噪声频率上扫 + 上滑哨音，“咻——”
-function sfxLaunch() {
+function synthLaunch() {
   if (muted || !sfxBusReady()) return;
   const t = audioCtx.currentTime;
   const src = audioCtx.createBufferSource();
@@ -826,7 +844,7 @@ function sfxLaunch() {
   whistle.start(t); whistle.stop(t + 0.6);
 }
 // 终章烟花绽放：比普通烟花更低沉、更密集的噼啪余响
-function sfxGrandBurst() {
+function synthGrandBurst() {
   if (muted || !sfxBusReady()) return;
   const t = audioCtx.currentTime;
   const boom = audioCtx.createOscillator();
@@ -863,7 +881,7 @@ function sfxGrandBurst() {
   }
 }
 // 烟花：低频轰鸣 + 爆裂噪声 + 零星噼啪余响
-function sfxFirework() {
+function synthFirework() {
   if (muted || !sfxBusReady()) return;
   const t = audioCtx.currentTime;
   const boom = audioCtx.createOscillator();
@@ -899,6 +917,151 @@ function sfxFirework() {
     s.start(st); s.stop(st + 0.05);
   }
 }
+/* ---------- 采样音效引擎：离线渲染的波形 + 运行时空间化 ----------
+   采样由 tools/build_sfx.py 生成并内联在 audio/sfx.js：
+   短瞬态用无损 PCM（避免 AAC pre-echo 糊掉「咔」），长尾音用 AAC-LC。
+   浏览器运行时负责：随机变体 / 音高与力度微扰 / 立体声像 / 卷积混响 /
+   总线压缩 / 并发限流。任一采样缺失时自动回退到上面的合成版本。 */
+function atobBuffer(b64) {
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+function decodeCompat(ab) {
+  return new Promise((resolve, reject) => {
+    const p = audioCtx.decodeAudioData(ab, resolve, reject);
+    if (p && p.then) p.then(resolve, reject);
+  });
+}
+// AAC 编码器会引入前导延迟；最多裁掉 60 ms，避免把渐强类音效的起音也切掉
+function trimOffset(buf) {
+  const d = buf.getChannelData(0);
+  const limit = Math.min(d.length, Math.floor(buf.sampleRate * 0.14));
+  for (let i = 0; i < limit; i++) {
+    if (Math.abs(d[i]) > 0.02) return Math.min(0.06, Math.max(0, i / buf.sampleRate - 0.001));
+  }
+  return 0;
+}
+// 程序生成脉冲响应：带预延迟与逐次变暗的高频吸收，模拟户外远近反射
+function makeImpulse(seconds, decay) {
+  const sr = audioCtx.sampleRate, len = Math.floor(sr * seconds);
+  const buf = audioCtx.createBuffer(2, len, sr);
+  const pre = Math.floor(sr * 0.018);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    let lp = 0;
+    for (let i = pre; i < len; i++) {
+      const t = (i - pre) / (len - pre);
+      lp += 0.32 * ((Math.random() * 2 - 1) - lp);
+      d[i] = lp * Math.pow(1 - t, decay) * (c ? 0.94 : 1);
+    }
+  }
+  return buf;
+}
+function loadSfx() {
+  if (sfxLoadStarted || !window.SFX_DATA || !audioCtx) return;
+  sfxLoadStarted = true;
+  Promise.all(Object.keys(window.SFX_DATA).map(async (name) => {
+    try {
+      const buf = await decodeCompat(atobBuffer(window.SFX_DATA[name]));
+      sfxBuffers[name] = { buf: buf, offset: trimOffset(buf) };
+    } catch (e) { /* 单个片段失败不影响其余 */ }
+  })).then(() => { sfxReady = Object.keys(sfxBuffers).length > 0; });
+}
+const burstTimes = [];
+// 用墙上时钟而不是 onended 统计并发：后台标签页 / 静音设备下 onended 可能不触发，
+// 只靠回调计数会永久卡在上限，导致后半段烟花全部静音。
+function burstCrowd(seconds) {
+  const now = performance.now() / 1000;
+  while (burstTimes.length && now - burstTimes[0] > seconds) burstTimes.shift();
+  return burstTimes.length;
+}
+function playSample(names, opt) {
+  if (muted || !sfxBusReady()) return false;
+  const pool = (Array.isArray(names) ? names : [names]).filter(n => sfxBuffers[n]);
+  if (!pool.length) return false;
+  opt = opt || {};
+  const item = sfxBuffers[pool[Math.floor(Math.random() * pool.length)]];
+  const t = audioCtx.currentTime + (opt.delay || 0);
+  const src = audioCtx.createBufferSource();
+  src.buffer = item.buf;
+  src.playbackRate.value = opt.rate !== undefined ? opt.rate : 0.965 + Math.random() * 0.07;
+  const g = audioCtx.createGain();
+  g.gain.value = opt.gain !== undefined ? opt.gain : 1;
+  src.connect(g);
+  let tail = g;
+  if (audioCtx.createStereoPanner) {
+    const pan = audioCtx.createStereoPanner();
+    pan.pan.value = Math.max(-1, Math.min(1, opt.pan || 0));
+    g.connect(pan);
+    tail = pan;
+  }
+  tail.connect(sfxBus);
+  if (sfxVerb && opt.verb) {
+    const send = audioCtx.createGain();
+    send.gain.value = opt.verb;
+    g.connect(send);
+    send.connect(sfxVerb);
+  }
+  samplePlayed++;
+  src.start(t, item.offset);
+  return true;
+}
+
+/* ---------- 音效入口：采样优先，合成兜底 ---------- */
+function sfxType(ch) {
+  const soft = ch && /[，。！？、,.!?\s]/.test(ch);
+  if (playSample(["type_a", "type_b", "type_c", "type_d", "type_e"], {
+    gain: soft ? 0.30 : 0.50 + Math.random() * 0.16,
+    rate: 0.95 + Math.random() * 0.12,
+    pan: (Math.random() - 0.5) * 0.22,
+    verb: 0.09
+  })) return;
+  synthType();
+}
+// 行末：打字机铃 + 字车归位，只在部分行触发，避免机械式重复
+function sfxCarriage() {
+  playSample("return", { gain: 0.40, rate: 0.98 + Math.random() * 0.05, verb: 0.16 });
+}
+function sfxLaunch() {
+  if (!playSample(["launch_a", "launch_b"], {
+    gain: 0.62, rate: 0.95 + Math.random() * 0.08,
+    pan: (Math.random() - 0.5) * 0.4, verb: 0.22
+  })) synthLaunch();
+}
+function sfxGrandBurst(x) {
+  const crowd = burstCrowd(1.8);
+  if (crowd >= 9) return;
+  burstTimes.push(performance.now() / 1000);
+  activeBursts = crowd + 1;
+  burstPlayed++;
+  const duck = Math.pow(0.84, Math.max(0, crowd - 3));
+  const pan = x === undefined ? (Math.random() - 0.5)
+    : Math.max(-0.8, Math.min(0.8, (x / W - 0.5) * 1.6));
+  if (!playSample(["burst_a", "burst_b", "burst_c"], {
+    gain: (0.70 + Math.random() * 0.14) * duck,
+    rate: 0.94 + Math.random() * 0.12,
+    pan: pan, verb: 0.42, delay: Math.random() * 0.07
+  })) { synthGrandBurst(); return; }
+  // 独立星火层：每发烟花随机叠加，避免「同一声爆炸循环播放」
+  if (Math.random() < 0.8) playSample(["crackle_a", "crackle_b"], {
+    gain: 0.26 * duck, rate: 0.94 + Math.random() * 0.16,
+    pan: pan * 0.8, verb: 0.5, delay: 0.06 + Math.random() * 0.12
+  });
+}
+function sfxFirework(x) {
+  const pan = x === undefined ? 0 : Math.max(-0.7, Math.min(0.7, (x / W - 0.5) * 1.4));
+  if (!playSample(["burst_a", "burst_b", "burst_c"], {
+    gain: 0.40, rate: 1.14 + Math.random() * 0.12,
+    pan: pan, verb: 0.30
+  })) synthFirework();
+}
+// 自动化验证用的只读状态
+window.__sfxDebug = () => ({
+  ready: sfxReady, clips: Object.keys(sfxBuffers).length,
+  activeBursts: activeBursts, burstPlayed: burstPlayed, samplePlayed: samplePlayed, ctx: audioCtx ? audioCtx.state : "none"
+});
+
 let noiseBuffer = null;
 function getNoiseBuffer() {
   if (noiseBuffer) return noiseBuffer;
@@ -1106,15 +1269,24 @@ async function typeLetter() {
   typed = true; skipTyped = false;
   const body = $("letterBody");
   body.textContent = "";
-  for (const line of CONFIG.letterLines) {
+  for (let li = 0; li < CONFIG.letterLines.length; li++) {
+    const line = CONFIG.letterLines[li];
     const p = document.createElement("p");
     p.className = "line " + line.cls;
     body.appendChild(p);
     for (const ch of line.text) {
       p.textContent += ch;
-      if (!skipTyped) { sfxType(); await sleep(32); }
+      if (!skipTyped) {
+        // 空格不击键；标点轻一点并留白，速度带轻微抖动，避免机关枪式的等间隔
+        if (!/\s/.test(ch)) sfxType(ch);
+        const punct = /[，。！？、,.!?]/.test(ch) ? 60 : 0;
+        await sleep(24 + punct + Math.random() * 16);
+      }
     }
-    if (!skipTyped) await sleep(100);
+    if (!skipTyped) {
+      if (li % 2 === 1 || li === CONFIG.letterLines.length - 1) sfxCarriage();
+      await sleep(100 + Math.random() * 70);
+    }
   }
   const cursor = document.createElement("span");
   cursor.className = "cursor"; body.appendChild(cursor);
