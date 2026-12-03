@@ -112,6 +112,9 @@ def main():
         [CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
          "--allow-file-access-from-files", "--autoplay-policy=no-user-gesture-required",
          "--no-first-run", "--disable-extensions", "--mute-audio",
+         # 无头模式下页面可能被判为后台而暂停 rAF / 定时器，导致烟花粒子不推进
+         "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
+         "--disable-backgrounding-occluded-windows", "--window-size=430,760",
          "--user-data-dir=" + tmp, "--remote-debugging-port=0", "about:blank"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:

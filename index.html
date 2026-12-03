@@ -128,7 +128,7 @@ h1,h2,p{margin:0}
 
 /* 幕四：信 */
 .paper{
-  width:min(94vw,640px);max-height:62vh;overflow-y:auto;
+  width:min(94vw,640px);max-height:62vh;overflow-y:auto;overscroll-behavior:contain;
   padding:clamp(24px,5vw,42px);border-radius:18px;
   background:linear-gradient(155deg,#fffdf6,#fff3e4);color:#4c3240;
   box-shadow:0 24px 70px rgba(0,0,0,.35);
@@ -795,27 +795,6 @@ function sfxPopper() {
   src.connect(hp); hp.connect(g); g.connect(sfxBus);
   src.start(t + 0.02); src.stop(t + 0.55);
 }
-// 打字机：短促的机械“嗒”声
-function synthType() {
-  if (muted || !sfxBusReady()) return;
-  const t = audioCtx.currentTime;
-  const src = audioCtx.createBufferSource();
-  src.buffer = noiseBufferLong;
-  const bp = audioCtx.createBiquadFilter();
-  bp.type = "bandpass"; bp.frequency.value = 2100; bp.Q.value = 2.4;
-  const g = audioCtx.createGain();
-  g.gain.setValueAtTime(0.32, t);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
-  src.connect(bp); bp.connect(g); g.connect(sfxBus);
-  src.start(t); src.stop(t + 0.03);
-  const thock = audioCtx.createOscillator();
-  thock.type = "square"; thock.frequency.value = 165;
-  const tg = audioCtx.createGain();
-  tg.gain.setValueAtTime(0.1, t);
-  tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
-  thock.connect(tg); tg.connect(sfxBus);
-  thock.start(t); thock.stop(t + 0.022);
-}
 // 终章烟花升空：带通噪声频率上扫 + 上滑哨音，“咻——”
 function synthLaunch() {
   if (muted || !sfxBusReady()) return;
@@ -1009,20 +988,6 @@ function playSample(names, opt) {
 }
 
 /* ---------- 音效入口：采样优先，合成兜底 ---------- */
-function sfxType(ch) {
-  const soft = ch && /[，。！？、,.!?\s]/.test(ch);
-  if (playSample(["type_a", "type_b", "type_c", "type_d", "type_e"], {
-    gain: soft ? 0.30 : 0.50 + Math.random() * 0.16,
-    rate: 0.95 + Math.random() * 0.12,
-    pan: (Math.random() - 0.5) * 0.22,
-    verb: 0.09
-  })) return;
-  synthType();
-}
-// 行末：打字机铃 + 字车归位，只在部分行触发，避免机械式重复
-function sfxCarriage() {
-  playSample("return", { gain: 0.40, rate: 0.98 + Math.random() * 0.05, verb: 0.16 });
-}
 function sfxLaunch() {
   if (!playSample(["launch_a", "launch_b"], {
     gain: 0.62, rate: 0.95 + Math.random() * 0.08,
@@ -1262,34 +1227,53 @@ function blowOut() {
   }, 1000);
 }
 
-/* ---------- 逐字情书 ---------- */
+/* ---------- 逐字情书（按需求去掉全部打字机音效） ---------- */
 let typed = false, skipTyped = false;
+// 让正在输入的一行始终留在信纸可视区里：文字堆到底部时自动上滚，
+// 不必手动往上滑。外层 scene 也顺带校正，保证底部按钮不被挤出屏幕。
+function followLetter(p) {
+  const paper = document.querySelector("#s3 .paper");
+  if (!paper) return;
+  const pr = paper.getBoundingClientRect();
+  const lr = p.getBoundingClientRect();
+  const over = lr.bottom - (pr.bottom - 16);
+  if (over > 0) paper.scrollTop += over;
+  const scene = $("s3");
+  const controls = scene.querySelector(".controls");
+  if (!controls) return;
+  const cr = controls.getBoundingClientRect();
+  const limit = window.innerHeight - 10;
+  if (cr.bottom > limit) scene.scrollTop += cr.bottom - limit;
+}
 async function typeLetter() {
   if (typed) return;
   typed = true; skipTyped = false;
   const body = $("letterBody");
+  const paper = document.querySelector("#s3 .paper");
   body.textContent = "";
+  let lastLine = null;
   for (let li = 0; li < CONFIG.letterLines.length; li++) {
     const line = CONFIG.letterLines[li];
     const p = document.createElement("p");
     p.className = "line " + line.cls;
     body.appendChild(p);
+    lastLine = p;
     for (const ch of line.text) {
       p.textContent += ch;
       if (!skipTyped) {
-        // 空格不击键；标点轻一点并留白，速度带轻微抖动，避免机关枪式的等间隔
-        if (!/\s/.test(ch)) sfxType(ch);
+        // 标点后略作停顿、速度带轻微抖动，让逐字浮现更自然
         const punct = /[，。！？、,.!?]/.test(ch) ? 60 : 0;
         await sleep(24 + punct + Math.random() * 16);
+        followLetter(p);
       }
     }
-    if (!skipTyped) {
-      if (li % 2 === 1 || li === CONFIG.letterLines.length - 1) sfxCarriage();
-      await sleep(100 + Math.random() * 70);
-    }
+    if (!skipTyped) await sleep(100 + Math.random() * 70);
   }
   const cursor = document.createElement("span");
   cursor.className = "cursor"; body.appendChild(cursor);
+  // 收尾：无论正常打完还是点了「跳过打字」，都把最后一行与光标带进视野
+  if (lastLine) followLetter(lastLine);
+  if (paper) paper.scrollTop = paper.scrollHeight - paper.clientHeight;
   $("skipType").hidden = true;
 }
 

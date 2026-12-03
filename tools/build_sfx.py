@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生日页音效生成器（零第三方依赖）
+生日页烟花音效生成器（零第三方依赖）
 
 思路：浏览器里实时用「白噪声 + 单振荡器」合成的声音天生单薄，因为真实声音
 由多层物理事件叠加而成。这里在离线阶段用物理建模把每一层都渲染好，压成采样，
 浏览器运行时只负责空间化（声像 / 混响 / 随机化 / 动态控制）。
+情书页的打字机音效已按需求移除，本脚本现在只生成升空 / 绽放 / 星火三类采样。
 
 输出：
   audio/sfx.js          每个片段的 base64，file:// 下可直接解码，无 CORS 问题
   audio/sfx-preview.m4a 所有片段串成的试听带
 
-短瞬态（打字机击键、回车铃）用无损 PCM，避免 AAC 的 pre-echo 把「咔」糊掉；
-长尾音（升空、爆炸、噼啪）用 AAC-LC，体积只有 PCM 的 1/8。
+烟花采样统一用 AAC-LC，体积只有 PCM 的 1/8；脚本仍保留 "pcm" 分支，
+日后若要加回短瞬态音效（如击键）可改用无损 PCM，避免 AAC 的 pre-echo 糊掉起音。
 
 重新生成：python3 tools/build_sfx.py
-想换成自己的真实录音：把同名 wav/m4a 放进 tools/_replace/ 再跑脚本即可（见 README 注释）。
+想换成自己的真实录音：把同名 wav/m4a 放进 tools/_replace/ 再跑脚本即可。
 """
 
 import base64
@@ -105,6 +106,8 @@ def normalize(x, peak=0.9):
 
 
 # ---------------------------------------------------------------- 各音效建模
+# 注：下面的 render_click / render_return 是打字机音效的建模实现，按需求保留备用
+# （页面已不再调用）。如需恢复，把 type_a..e / return 加回 main() 的 clips 即可。
 
 def render_click(v):
     """机械打字机单次击键：
@@ -278,12 +281,6 @@ def main():
     tmp = tempfile.mkdtemp(prefix="birthday-sfx-")
     try:
         clips = {
-            "type_a": (render_click(0), "pcm"),
-            "type_b": (render_click(1), "pcm"),
-            "type_c": (render_click(2), "pcm"),
-            "type_d": (render_click(3), "pcm"),
-            "type_e": (render_click(4), "pcm"),
-            "return": (render_return(), "pcm"),
             "launch_a": (render_launch(0), "aac"),
             "launch_b": (render_launch(1), "aac"),
             "burst_a": (render_burst(0), "aac"),
