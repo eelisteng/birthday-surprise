@@ -137,6 +137,7 @@ h1,h2,p{margin:0}
 .line{font-size:15px;line-height:2.05;min-height:1.6em;margin:0 0 4px}
 .line.greeting{font-weight:600;font-size:17px}
 .line.highlight{color:#c24178;font-weight:600}
+.line.em{color:#c24178}
 .line.sign{text-align:right;margin-top:14px;font-weight:600}
 .cursor{display:inline-block;width:7px;height:1em;background:#c24178;vertical-align:-2px;animation:blink .9s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -574,16 +575,16 @@ h1,h2,p{margin:0}
 const CONFIG = {
   herName: "Nancy",
   letterLines: [
-    { text: "亲爱的Nancy：", cls: "greeting" },
-    { text: "今天是你生日，我想先说一句——谢谢你。", cls: "" },
-    { text: "谢谢你把平凡的日子，过成有光的样子；", cls: "" },
-    { text: "谢谢我在偶尔笨拙的时候，你依然选择相信我。", cls: "" },
-    { text: "我不太会讲浪漫，", cls: "" },
-    { text: "但今晚这首钢琴、这支蜡烛、这封信，", cls: "" },
-    { text: "想替我把那句平时不好意思说的话，好好送到你心里。", cls: "" },
-    { text: "愿新的一岁，你的每个愿望都有人认真接住，", cls: "" },
-    { text: "而我，想一直做那个接住你的人。", cls: "highlight" },
-    { text: "生日快乐。", cls: "sign" }
+    { text: "老婆，生日快乐！❤️", cls: "greeting" },
+    { text: "今年的生日，我没能陪在你身边，心里多少有些遗憾。", cls: "" },
+    { text: "这段时间你在芬兰一边学习，一边照顾两个孩子，真的辛苦了。", cls: "" },
+    { text: "有时候我可能不够细心，也不一定能及时理解你的感受，但我知道你承担了很多。", cls: "" },
+    { text: "谢谢你为这个家所做的一切。虽然现在我们暂时分隔两地，", cls: "em" },
+    { text: "但我一直惦记着你和孩子们。", cls: "em" },
+    { text: "希望新的一岁，你能少一些疲惫，多一些开心，照顾好自己，也别忘了给自己留一点时间。", cls: "" },
+    { text: "学习顺利，身体健康，每天都有值得开心的小事。", cls: "" },
+    { text: "等我们一家人团聚了，我再好好陪你过生日。", cls: "" },
+    { text: "老婆，生日快乐！愿以后的日子，我们一家人越来越好。❤️", cls: "sign" }
   ],
   finalWish: "愿往后的每一年，你都依然眼里有光，心里有我。",
   signature: "永远爱你的我"
@@ -1165,9 +1166,9 @@ async function typeLetter() {
     body.appendChild(p);
     for (const ch of line.text) {
       p.textContent += ch;
-      if (!skipTyped) { sfxType(); await sleep(46); }
+      if (!skipTyped) { sfxType(); await sleep(32); }
     }
-    if (!skipTyped) await sleep(150);
+    if (!skipTyped) await sleep(100);
   }
   const cursor = document.createElement("span");
   cursor.className = "cursor"; body.appendChild(cursor);
